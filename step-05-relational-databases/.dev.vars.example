@@ -1,0 +1,12 @@
+# Local environment variables for `wrangler dev` only. Copy to .dev.vars.
+# Generate a secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-generated-secret
+# The origin Better Auth uses as its OAuth issuer. Tokens are bound to
+# <BETTER_AUTH_URL>/mcp, so it must match the URL the MCP client connects to.
+BETTER_AUTH_URL=http://localhost:8787
+# Neon Postgres: the business database. Create a project and copy its
+# connection string here. Keep the sign-in data in D1, not in this database.
+DATABASE_URL=postgresql://user:password@host/db?sslmode=require
+# A separate Neon database for `npm test`. Tests write real rows, so never
+# point this at the database your deployed Worker uses.
+DATABASE_URL_TEST=postgresql://user:password@host/db_test?sslmode=require

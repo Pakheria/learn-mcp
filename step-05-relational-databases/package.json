@@ -1,0 +1,39 @@
+{
+  "name": "learn-mcp-step-05",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "wrangler types && tsc",
+    "db:migrate": "node db/migrate.mjs",
+    "db:migrate:test": "node db/migrate.mjs --env DATABASE_URL_TEST",
+    "db:seed-user": "node db/seed-user.mjs",
+    "auth:generate": "auth generate --config ./src/auth-cli.ts --adapter drizzle --dialect sqlite --output ./src/auth-schema.ts -y",
+    "migrate:local": "wrangler d1 migrations apply learn-mcp-step-05-auth --local",
+    "migrate:remote": "wrangler d1 migrations apply learn-mcp-step-05-auth --remote"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.28",
+    "@better-auth/drizzle-adapter": "1.7.28",
+    "@better-auth/mcp": "1.7.28",
+    "@better-auth/oauth-provider": "1.7.28",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@neondatabase/serverless": "1.0.2",
+    "agents": "0.34.1",
+    "better-auth": "1.7.28",
+    "drizzle-orm": "0.45.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@better-auth/cli": "1.4.21",
+    "@cloudflare/vitest-plugin": "1.9.2",
+    "@types/node": "26.6.11",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12",
+    "wrangler": "4.168.0"
+  }
+}
