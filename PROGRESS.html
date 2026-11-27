@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockroom Build Log · learn-mcp</title>
+<!--
+  HOW TO UPDATE THIS FILE
+  1. Bump the progress ring: --done (steps shipped) and --total.
+  2. Edit the header stats.
+  3. Replace the "In build" card with a shipped card when the step passes.
+  4. Add the new step under STEP LOG with the same structure.
+  5. Move the step from QUEUED to SHIPPED in the status board.
+  Keep every claim tied to a command or a live response. No screenshots means
+  mark client verification as unverified.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f4ee;
+    --panel: #fffdf9;
+    --ink: #16140f;
+    --muted: #6d6759;
+    --faint: #97907f;
+    --rule: #ded7c8;
+    --rule-strong: #c3b9a4;
+    --green: #1e5b3c;
+    --green-soft: #e3ede6;
+    --rust: #a64b2a;
+    --rust-soft: #f6e6de;
+    --amber: #8a5c12;
+    --amber-soft: #f7edd6;
+    --grey: #7b766a;
+    --grey-soft: #ece9e1;
+    --grid: rgba(90, 80, 60, .10);
+    --shadow: 0 1px 0 rgba(22, 20, 15, .04), 0 12px 30px -24px rgba(22, 20, 15, .5);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #121310;
+      --panel: #1a1b17;
+      --ink: #f1eee5;
+      --muted: #a8a293;
+      --faint: #7e7869;
+      --rule: #2c2d26;
+      --rule-strong: #414238;
+      --green: #7fc39b;
+      --green-soft: #1d2c23;
+      --rust: #e0906d;
+      --rust-soft: #2f211a;
+      --amber: #d9ab5b;
+      --amber-soft: #2c2415;
+      --grey: #9b9587;
+      --grey-soft: #23231e;
+      --grid: rgba(240, 235, 220, .055);
+      --shadow: 0 1px 0 rgba(255,255,255,.03), 0 18px 40px -28px rgba(0,0,0,.9);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  code, .mono { font-family: var(--mono); font-size: .86em; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding: 64px 0 34px; border-bottom: 1px solid var(--rule-strong); }
+  .eyebrow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  h1 {
+    font-family: var(--serif); font-weight: 600; letter-spacing: -.025em;
+    font-size: clamp(2.6rem, 6.4vw, 4.8rem); line-height: .98;
+    margin: 22px 0 14px; max-width: 16ch;
+  }
+  .dek { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 62ch; margin: 0; }
+  .masthead-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 26px; margin-top: 38px;
+  }
+  .stamp { font-family: var(--mono); font-size: .74rem; color: var(--faint); line-height: 1.9; }
+  .stamp strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- progress ---------- */
+  .progress {
+    display: flex; align-items: center; gap: 22px; padding: 16px 20px;
+    border: 1px solid var(--rule-strong); background: var(--panel); border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  .meter { width: 210px; flex: 0 0 auto; }
+  .meter-labels {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: .64rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+  }
+  .meter-labels b { color: var(--ink); font-size: .78rem; letter-spacing: 0; }
+  .meter-bar {
+    height: 10px; border-radius: 999px; overflow: hidden;
+    background: var(--grey-soft); border: 1px solid var(--rule);
+  }
+  .meter-bar i { display: block; height: 100%; width: var(--p); background: var(--green); }
+  .meter-ticks { display: grid; grid-template-columns: repeat(21, 1fr); gap: 3px; margin-top: 7px; }
+  .meter-ticks span { height: 4px; border-radius: 1px; background: var(--rule); }
+  .meter-ticks span.on { background: var(--green); }
+  .progress-copy { font-size: .86rem; color: var(--muted); line-height: 1.45; }
+  .progress-copy strong { display: block; color: var(--ink); font-size: .95rem; }
+
+  /* ---------- sections ---------- */
+  section { padding: 54px 0; border-bottom: 1px solid var(--rule); }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+  h2 {
+    font-family: var(--serif); font-weight: 600; letter-spacing: -.015em;
+    font-size: clamp(1.6rem, 3vw, 2.15rem); margin: 0;
+  }
+  .section-note { font-family: var(--mono); font-size: .72rem; color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------- status board ---------- */
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule-strong); border: 1px solid var(--rule-strong); border-radius: 14px; overflow: hidden; }
+  .board > div { background: var(--panel); padding: 18px 18px 16px; }
+  .board .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .board .v { font-family: var(--serif); font-size: 2.1rem; line-height: 1.1; margin-top: 6px; }
+  .board .s { font-size: .78rem; color: var(--faint); margin-top: 4px; }
+  @media (max-width: 760px) { .board { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- architecture ---------- */
+  .arch { border: 1px solid var(--rule-strong); background: var(--panel); border-radius: 16px; padding: 8px; box-shadow: var(--shadow); overflow: hidden; }
+  .arch svg { display: block; width: 100%; height: auto; }
+  .arch-legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 14px 16px 8px; font-size: .78rem; color: var(--muted); }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: 1px; }
+
+  /* ---------- step log ---------- */
+  .step {
+    display: grid; grid-template-columns: 96px 1fr; gap: 0 26px;
+    padding: 30px 0; border-top: 1px solid var(--rule);
+  }
+  .step:first-of-type { border-top: 0; }
+  .step-rail { padding-top: 3px; }
+  .step-no { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; }
+  .step-rail .line { width: 1px; height: 20px; background: var(--rule-strong); margin: 10px 0 10px 2px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+    font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .pill.ok { color: var(--green); background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 28%, transparent); }
+  .pill.warn { color: var(--amber); background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 30%, transparent); }
+  .pill.idle { color: var(--grey); background: var(--grey-soft); border-color: var(--rule); }
+  .pill.rust { color: var(--rust); background: var(--rust-soft); border-color: color-mix(in srgb, var(--rust) 28%, transparent); }
+  .step h3 { font-size: 1.22rem; font-weight: 650; margin: 2px 0 4px; letter-spacing: -.01em; }
+  .step h3 .sub { font-weight: 400; color: var(--muted); }
+  .live { font-family: var(--mono); font-size: .76rem; color: var(--muted); word-break: break-all; margin: 0 0 12px; }
+  .step p { margin: 0 0 10px; max-width: 74ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 4px; }
+  .fact { font-family: var(--mono); font-size: .69rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 7px; padding: 3px 7px; background: var(--paper); }
+  details { margin-top: 12px; border-top: 1px dashed var(--rule); padding-top: 10px; }
+  summary { cursor: pointer; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  details[open] summary { color: var(--ink); }
+  .checks { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 7px; }
+  .checks li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; font-size: .88rem; color: var(--muted); }
+  .checks li::before { content: ""; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--green); }
+  .checks li.warn::before { background: var(--amber); }
+  .checks li.bad::before { background: var(--rust); }
+  .checks li b { color: var(--ink); font-weight: 550; }
+
+  /* ---------- proof gate ---------- */
+  .gate {
+    display: flex; gap: 14px; align-items: flex-start;
+    border: 1px solid color-mix(in srgb, var(--rust) 45%, transparent);
+    background: var(--rust-soft); border-radius: 12px; padding: 16px 18px; margin-bottom: 22px;
+  }
+  .gate .mark {
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--rust); border: 1px solid currentColor; border-radius: 6px; padding: 3px 7px; white-space: nowrap;
+  }
+  .gate p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .gate p strong { color: var(--ink); }
+  .proof-table .pill { font-size: .58rem; padding: 2px 6px; }
+
+  /* ---------- review log ---------- */
+  .review { display: grid; gap: 12px; }
+  .review-item {
+    border: 1px solid var(--rule-strong); background: var(--panel);
+    border-radius: 12px; padding: 18px 20px 16px; box-shadow: var(--shadow);
+  }
+  .review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .review-step {
+    font-family: var(--mono); font-size: .66rem; letter-spacing: .1em;
+    color: var(--muted); border: 1px solid var(--rule); border-radius: 6px; padding: 2px 7px;
+  }
+  .review-item h3 { font-size: 1.02rem; margin: 0; font-weight: 620; letter-spacing: -.005em; flex: 1 1 280px; }
+  .review-item p { margin: 8px 0 0; font-size: .9rem; color: var(--muted); max-width: 88ch; }
+  .review-item p b { color: var(--ink); font-weight: 580; }
+  .review-meta { font-family: var(--mono); font-size: .68rem; color: var(--faint); margin-top: 10px; }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  td:first-child { color: var(--ink); }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 42px 0 70px; color: var(--muted); font-size: .86rem; }
+  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+  .next {
+    border: 1px solid var(--rule-strong); background: var(--panel); border-radius: 14px;
+    padding: 18px 20px; max-width: 520px; box-shadow: var(--shadow);
+  }
+  .next .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .next p { margin: 6px 0 0; color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .step { grid-template-columns: 1fr; gap: 10px; }
+    .step-rail { display: flex; align-items: center; gap: 12px; }
+    .step-rail .line { width: 22px; height: 1px; margin: 0; }
+    .masthead { padding-top: 44px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .arch, .progress, .next { box-shadow: none; }
+    details { display: block; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span>learn-mcp · CCDV-F Bootcamp Part I</span>
+      <span>·</span>
+      <span>client: Stockroom</span>
+      <span>·</span>
+      <span>build log</span>
+    </div>
+    <h1>Stockroom, built one step at a time.</h1>
+    <p class="dek">
+      A remote MCP server on Cloudflare Workers, serving a fictional back-office software company.
+      OAuth, company isolation, a normalized Neon sales database, and production row-level security.
+      This page records what is deployed, what was proven, and what is still open.
+    </p>
+    <div class="masthead-bottom">
+      <div class="stamp">
+        <strong>Last updated</strong> 28 November 2026<br>
+        <strong>Author</strong> execution layer, reviewed by Faizan Haroon
+      </div>
+      <div class="progress" style="--p: 42.9%;">
+        <div class="meter">
+          <div class="meter-labels"><span>Steps deployed</span><b>09 / 21</b></div>
+          <div class="meter-bar"><i></i></div>
+          <div class="meter-ticks">
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="progress-copy">
+          <strong>Steps 01 to 09 are live</strong>
+          Step 00 readiness done. Build stops at 09. Steps 10 to 21 are out of scope.
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="section-head">
+      <h2>Status board</h2>
+      <span class="section-note">as of step 07 sign-off</span>
+    </div>
+    <div class="board">
+      <div>
+        <div class="k">Deployed</div>
+        <div class="v">07</div>
+        <div class="s">live on Cloudflare, not yet proven</div>
+      </div>
+      <div>
+        <div class="k">Test cases</div>
+        <div class="v num">259</div>
+        <div class="s">across all step suites, every step green</div>
+      </div>
+      <div>
+        <div class="k">Scope</div>
+        <div class="v">09</div>
+        <div class="s">build stops after this step</div>
+      </div>
+      <div>
+        <div class="k">Deadline</div>
+        <div class="v">15</div>
+        <div class="s">days, 13 December, 11:59 PM PKT</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Proof gate</h2>
+      <span class="section-note">the submission is judged here</span>
+    </div>
+    <div class="gate">
+      <span class="mark">blocked</span>
+      <p><strong>0 commits, 0 tags, 3 Claude screenshots.</strong> The code for nine steps is deployed, but none of it is in the fork yet. The rubric gives 4 of 10 points for Claude and ChatGPT screenshots, and a step needs 7 to pass. Code alone cannot score above 6. The full runbook is in <code>PROOF.md</code>.</p>
+    </div>
+    <table class="proof-table">
+      <thead>
+        <tr><th>Step</th><th>Code</th><th>Committed</th><th>Claude</th><th>ChatGPT</th><th>Defence</th><th>Tag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01 Hello world</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>02 Tool design</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>03 Resources</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>04 Auth</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>05 Neon</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>06 Production</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>07 Multi-tenancy</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>08 Semantic search</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>09 Generative UI</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+      </tbody>
+    </table>
+    <p class="dek" style="font-size: .86rem; margin-top: 12px;">
+      ChatGPT columns stay empty because the current ChatGPT plan does not support custom connectors. That is a plan limit, not missing work. A step can still pass at 8 of 10 if every other criterion is full, and the limitation is recorded in each step's notes rather than hidden.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Architecture at step 09</h2>
+      <span class="section-note">what actually runs</span>
+    </div>
+    <div class="arch">
+      <svg viewBox="0 0 1040 300" role="img" aria-label="Clients connect over OAuth to the Worker, which uses D1 for auth, Hyperdrive for Neon Postgres, and KV for per-company settings.">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+          </marker>
+        </defs>
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+          <!-- clients -->
+          <rect x="20" y="92" width="176" height="116" rx="10" fill="none" stroke="currentColor" stroke-opacity=".38"></rect>
+          <text x="40" y="122" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.4">CLIENTS</text>
+          <text x="40" y="148" fill="currentColor" font-size="13">Claude</text>
+          <text x="40" y="168" fill="currentColor" font-size="13">ChatGPT</text>
+          <text x="40" y="188" fill="currentColor" opacity=".6" font-size="11">OAuth 2.1 + PKCE</text>
+
+          <!-- worker -->
+          <rect x="300" y="52" width="300" height="196" rx="12" fill="none" stroke="currentColor" stroke-opacity=".55"></rect>
+          <text x="322" y="82" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.4">CLOUDFLARE WORKER</text>
+          <text x="322" y="110" fill="currentColor" font-size="15">/mcp</text>
+          <text x="322" y="134" fill="currentColor" opacity=".72" font-size="11">createMcpHandler, stateless</text>
+          <text x="322" y="154" fill="currentColor" opacity=".72" font-size="11">tenant from verified token</text>
+          <text x="322" y="174" fill="currentColor" opacity=".72" font-size="11">forTenant, one transaction</text>
+          <text x="322" y="204" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.2">TOOLS · RESOURCES · PROMPTS</text>
+
+          <!-- d1 -->
+          <rect x="720" y="24" width="300" height="92" rx="10" fill="none" stroke="currentColor" stroke-opacity=".38"></rect>
+          <text x="740" y="50" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.4">AUTH DATA</text>
+          <text x="740" y="74" fill="currentColor" font-size="14">Cloudflare D1</text>
+          <text x="740" y="96" fill="currentColor" opacity=".7" font-size="11">users, sessions, clients, orgs, roles</text>
+
+          <!-- hyperdrive -->
+          <rect x="720" y="136" width="300" height="66" rx="10" fill="none" stroke="currentColor" stroke-opacity=".38"></rect>
+          <text x="740" y="162" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.4">POOLED</text>
+          <text x="740" y="186" fill="currentColor" font-size="14">Hyperdrive</text>
+          <text x="850" y="186" fill="currentColor" opacity=".7" font-size="11">caching off</text>
+
+          <!-- neon -->
+          <rect x="720" y="222" width="300" height="66" rx="10" fill="none" stroke="currentColor" stroke-opacity=".55"></rect>
+          <text x="740" y="248" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.4">BUSINESS DATA</text>
+          <text x="740" y="272" fill="currentColor" font-size="14">Neon Postgres 18.7</text>
+          <text x="900" y="272" fill="currentColor" opacity=".7" font-size="11">RLS forced</text>
+
+          <!-- kv -->
+          <rect x="20" y="222" width="176" height="66" rx="10" fill="none" stroke="currentColor" stroke-opacity=".38"></rect>
+          <text x="40" y="248" fill="currentColor" opacity=".55" font-size="10" letter-spacing="1.4">SETTINGS</text>
+          <text x="40" y="270" fill="currentColor" font-size="14">Workers KV</text>
+          <text x="40" y="285" fill="currentColor" opacity=".6" font-size="10">org:&lt;orgId&gt;:settings</text>
+
+          <!-- arrows -->
+          <g stroke="currentColor" stroke-opacity=".45" fill="none">
+            <line x1="196" y1="150" x2="300" y2="150" marker-end="url(#arrow)"></line>
+            <line x1="600" y1="100" x2="720" y2="76" marker-end="url(#arrow)"></line>
+            <line x1="600" y1="160" x2="720" y2="166" marker-end="url(#arrow)"></line>
+            <line x1="870" y1="202" x2="870" y2="222" marker-end="url(#arrow)"></line>
+            <line x1="300" y1="240" x2="196" y2="252" marker-end="url(#arrow)"></line>
+          </g>
+        </g>
+      </svg>
+      <div class="arch-legend">
+        <span><i class="swatch" style="background: var(--green)"></i>Customer data, row-level security in the database</span>
+        <span><i class="swatch" style="background: var(--rust)"></i>Identity data, separate D1 database</span>
+        <span><i class="swatch" style="background: var(--green)"></i>Settings cache, company-scoped KV</span>
+        <span><i class="swatch" style="background: var(--muted)"></i>Planned: Durable Objects, Queues</span>
+      </div>
+    </div>
+    <p class="dek" style="font-size: .9rem; margin-top: 14px;">
+      Free plan from step 08: Cloudflare allows 10 D1 databases and 10 Hyperdrive configs. Steps 08 to 21 therefore share one D1, one Neon database and one Hyperdrive pair. Isolation moves to one Postgres schema per step, with the same forced row-level security and the same tenant context. Each step stays a separate Worker with its own URL.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Review log</h2>
+      <span class="section-note">caught, fixed, accepted, or left open</span>
+    </div>
+    <p class="dek" style="font-size: .95rem; margin-bottom: 22px;">
+      Every defect, deviation and accepted risk found while verifying a step. Each entry states what was wrong,
+      why it mattered, and what was actually done. Nothing here is marked fixed unless a test or a live check proved it.
+    </p>
+
+    <div class="review">
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 04</span>
+          <h3>Sign-in and consent accepted posts from any origin</h3>
+          <span class="pill ok">fixed</span>
+        </div>
+        <p><b>What was wrong.</b> The custom <code>/sign-in</code> and <code>/consent</code> handlers read the submitted form and acted on it without checking where the request came from. Any website could POST a valid form to the Worker.</p>
+        <p><b>Why it mattered.</b> Login CSRF. An attacker could sign a victim into the attacker's account. The victim then writes Stockroom notes inside the attacker's company, and the attacker reads them. The OAuth token itself was never forged; the browser was simply pointed at the wrong account.</p>
+        <p><b>What we did.</b> Reject any POST whose <code>Origin</code> header is missing or not the Worker's own origin. Added a regression test for both routes, redeployed, and confirmed live that <code>Origin: https://evil.example</code> returns 403 while the real sign-in page still returns 200.</p>
+        <div class="review-meta">src/pages.ts · test/index.test.ts · 8/8 tests · live 403 confirmed</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 06</span>
+          <h3>The test suite was failing on DNS, not on SQL</h3>
+          <span class="pill ok">fixed</span>
+        </div>
+        <p><b>What was wrong.</b> The first full run had 10 failures, the second had 1. The raw error was <code>failed to lookup address information: Temporary failure in name resolution</code> inside workerd. From Node, 30 of 30 connections to the same Neon host succeeded, so the database, role and policies were healthy. Short-lived clients plus workerd DNS made the suite fail for environmental reasons.</p>
+        <p><b>Why it mattered.</b> A red suite that fails on DNS hides real regressions, and a green suite that passes by luck proves nothing. The isolation test is the one test this step exists for.</p>
+        <p><b>What we did.</b> A bounded three-attempt connect retry in <code>forTenant</code> and in the test connector, the direct Neon host in tests instead of the pooler, and one Vitest retry. Query errors are never retried. Final result: 35/35 twice, and Vitest reported that no retry was used.</p>
+        <div class="review-meta">src/db.ts · test/isolation.test.ts · vitest.config.ts · 35/35 twice</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 07</span>
+          <h3>The runtime could write the tenant routing table</h3>
+          <span class="pill ok">fixed</span>
+        </div>
+        <p><b>What was wrong.</b> <code>app_connector</code> had <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> on <code>tenants</code>, the table that decides whether a company is routed to the shared database or to its own enterprise database.</p>
+        <p><b>Why it mattered.</b> Row-level security still kept rows apart, so this was not a read leak. But a bug or an injection in any tool could move a company between routing tiers. The control plane should be read-only to the runtime.</p>
+        <p><b>What we did.</b> Migration 007 revokes those three privileges, leaving <code>SELECT</code>. Applied to all four databases. Verified <code>select true / update false / delete false</code> on pool and enterprise, and a regression test now asserts it.</p>
+        <div class="review-meta">db/migrations/007_control_table_privileges.sql · test/isolation.test.ts · 4 databases</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEPS 04 AND 05</span>
+          <h3>Shared D1, two different secrets, broken OAuth</h3>
+          <span class="pill ok">fixed</span>
+        </div>
+        <p><b>What was wrong.</b> Step 05 rotated <code>BETTER_AUTH_SECRET</code> while sharing step 04's D1. The public JWKS looked healthy, so this was marked accepted. It was not healthy: when Claude connected to step 04, the token endpoint returned 500, <code>Failed to decrypt private key</code>. The public key cannot detect a secret mismatch; only a signature or token mint does.</p>
+        <p><b>Why it mattered.</b> Step 04's OAuth flow was broken for real clients while its tests stayed green. This is exactly the failure a live client catches and curl with a fresh local D1 does not.</p>
+        <p><b>What we did.</b> Set the same secret on step 04 and step 05, deleted the stale <code>jwks</code> row, and retried Claude's connector. It connected and completed a signed-in tool call. The earlier "accepted" verdict was wrong, and is replaced by this entry.</p>
+        <div class="review-meta">wrangler secret put on both Workers · delete from jwks · verified in Claude, 27 Nov</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 04</span>
+          <h3>Dynamic Client Registration is open to anyone</h3>
+          <span class="pill warn">accepted</span>
+        </div>
+        <p><b>What was wrong.</b> <code>allowUnauthenticatedClientRegistration</code> is on, so anyone can create a client record on the auth server.</p>
+        <p><b>Why it mattered.</b> It widens the attack surface. Registration alone is not an authorization bypass, because a person still has to sign in and consent, but it is unnecessary surface for a client deployment.</p>
+        <p><b>What we did.</b> Kept it as the spec-allowed fallback for older MCP clients. Client ID Metadata Documents are enabled and preferred. Revisit when ChatGPT supports CIMD.</p>
+        <div class="review-meta">src/auth-plugins.ts · documented in NOTES.md</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 04</span>
+          <h3>No email verification</h3>
+          <span class="pill rust">open</span>
+        </div>
+        <p><b>What was wrong.</b> Any email address can create an account. Nothing proves the person owns that address.</p>
+        <p><b>Why it mattered.</b> For a real client, someone could claim another person's address before they sign up. It also weakens later features that trust the email.</p>
+        <p><b>What we did.</b> Nothing yet. No mail transport is configured in this bootcamp. This must be closed before a paying client, and it is recorded as an open item rather than hidden.</p>
+        <div class="review-meta">src/auth.ts · open item in NOTES.md</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 02</span>
+          <h3>KV returned a stale list right after concurrent writes</h3>
+          <span class="pill idle">documented</span>
+        </div>
+        <p><b>What was wrong.</b> After ten concurrent <code>create_note</code> calls, the first untagged <code>list_notes</code> returned a stale count. A retry returned all ten. The local Workers KV simulator is strongly consistent, live KV is not.</p>
+        <p><b>Why it mattered.</b> A user could think a note vanished immediately after saving it.</p>
+        <p><b>What we did.</b> No code change, because this is documented KV behaviour and the step is about tool design. The finding was recorded in the step notes, and business data moved to Postgres at step 05 where this class of bug disappears.</p>
+        <div class="review-meta">step-02-tool-design/NOTES.md · no code change</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEPS 08 TO 21</span>
+          <h3>Free plan forced a shared database with a schema per step</h3>
+          <span class="pill warn">deviation</span>
+        </div>
+        <p><b>What was wrong.</b> Cloudflare Free allows 10 D1 databases and 10 Hyperdrive configs. One of each per step for 21 steps is impossible, and the paid plan was ruled out.</p>
+        <p><b>Why it mattered.</b> Without a plan, step 10 or 11 would hit the ceiling mid-build.</p>
+        <p><b>What we did.</b> Steps 08 to 21 share one D1, one Neon database pair and one Hyperdrive pair. Each step gets its own Postgres schema, set transaction-locally from a validated constant, with the same forced row-level security. The risk is a migration that touches <code>public</code>; the mitigation is that every migration runs inside the step schema and the runtime schema is never taken from input.</p>
+        <div class="review-meta">wrangler.jsonc · db/migrate.mjs · src/schema.ts · src/db.ts</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 05</span>
+          <h3>Step 05 still shares step 04's auth database</h3>
+          <span class="pill idle">flagged</span>
+        </div>
+        <p><b>What was wrong.</b> Steps 06 and 07 created dedicated D1 databases for auth. Step 05 still points at <code>learn-mcp-step-04-auth</code>.</p>
+        <p><b>Why it mattered.</b> Inconsistent isolation between steps, and one more shared secret to keep aligned.</p>
+        <p><b>What we did.</b> Left it. Step 05 is live and verified, and changing its auth database now would break its existing sessions for no functional gain. Optional cleanup later.</p>
+        <div class="review-meta">step-05-relational-databases/wrangler.jsonc · not changed</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 06</span>
+          <h3>Two naming styles in one server</h3>
+          <span class="pill idle">flagged</span>
+        </div>
+        <p><b>What was wrong.</b> <code>list_orders</code> returns snake_case rows (<code>order_id</code>), while <code>create_order</code> returns camelCase (<code>orderId</code>).</p>
+        <p><b>Why it mattered.</b> The model sees two conventions from the same server and can pick the wrong field, especially when it reads an order and then passes its id to another tool.</p>
+        <p><b>What we did.</b> Not changed yet. The SQL aliases, handler text and a dozen test assertions all depend on the current shape. Unifying it is a small, isolated change that should be done once, not mid-verification.</p>
+        <div class="review-meta">src/orders.ts · src/index.ts · tests · open decision</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 09</span>
+          <h3>Widgets are heavy and have not rendered in a host</h3>
+          <span class="pill rust">open</span>
+        </div>
+        <p><b>What was wrong.</b> Each widget bundles React and the apps SDK inline at about 214 KiB gzipped. The bootcamp asks for small payloads. No host session was run, so the iframe, host theming and a real button click are untested.</p>
+        <p><b>Why it mattered.</b> A widget that works as an MCP resource but fails to render in Claude is not a working step, and a heavy payload slows every host that loads it.</p>
+        <p><b>What we did.</b> Recorded both as open. The tool path, resource MIME type, bundle contents and callback were proven live; host rendering still needs a Claude session, and the bundle can be reduced with a shared runtime or a lighter framework later.</p>
+        <div class="review-meta">ui/*.tsx · scripts/build-widgets.mjs · live resource checks passed</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 06</span>
+          <h3>The Neon owner role keeps BYPASSRLS</h3>
+          <span class="pill warn">accepted</span>
+        </div>
+        <p><b>What was wrong.</b> <code>neondb_owner</code> has <code>BYPASSRLS</code> and owns the tables. Row-level security cannot stop the owner.</p>
+        <p><b>Why it mattered.</b> If that role ever became the Worker's connection, every policy would be bypassed.</p>
+        <p><b>What we did.</b> The Worker never receives the owner URL. It reaches Postgres only through Hyperdrive as <code>app_connector</code>, and <code>wrangler secret list</code> shows the Worker holds only <code>BETTER_AUTH_SECRET</code>. <code>FORCE ROW LEVEL SECURITY</code> is still set on every table. The owner role stays for migrations and seeding only.</p>
+        <div class="review-meta">wrangler secret list · pg_roles · app_connector has no BYPASSRLS</div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Step log</h2>
+      <span class="section-note">verified claims only</span>
+    </div>
+
+    <!-- STEP:00 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">00</div>
+        <div class="line"></div>
+        <span class="pill ok">ready</span>
+      </div>
+      <div>
+        <h3>Readiness check <span class="sub">no deploy</span></h3>
+        <p class="live">step-00-readiness-check/NOTES.md</p>
+        <p>Tooling proven before any code: Node, npm, git and Wrangler authenticated against the Cloudflare account.</p>
+        <div class="facts">
+          <span class="fact">node v26.7.0</span>
+          <span class="fact">npm 12.0.2</span>
+          <span class="fact">git 2.55.0</span>
+          <span class="fact">wrangler 4.168.0</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP:01 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">01</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Hello world <span class="sub">minimal remote MCP server</span></h3>
+        <p class="live">learn-mcp-step-01.proximalinkpk.workers.dev/mcp</p>
+        <p>Stateless <code>createMcpHandler</code> at <code>/mcp</code>, a fresh <code>McpServer</code> per request, two tools with structured output and recoverable errors.</p>
+        <div class="facts">
+          <span class="fact">tools: greet, get_time</span>
+          <span class="fact">4 tests</span>
+          <span class="fact">typecheck clean</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> tools/list returned greet and get_time</li>
+            <li><b>Live</b> greet echoed the caller name</li>
+            <li><b>Live</b> get_time accepted Asia/Karachi and rejected Mars/Olympus</li>
+            <li><b>Live</b> /health returned 404</li>
+            <li class="warn"><b>Not verified</b> Claude and ChatGPT connector screenshots</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- STEP:02 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">02</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Tool design <span class="sub">notes on Workers KV</span></h3>
+        <p class="live">learn-mcp-step-02.proximalinkpk.workers.dev/mcp</p>
+        <p>Four notes tools with tight schemas, structured output, correct annotations, and a deliberately bad tool kept in a separate file for comparison. Storage moved out of Worker memory into KV.</p>
+        <div class="facts">
+          <span class="fact">list_notes · get_note · create_note · delete_note</span>
+          <span class="fact">6 tests</span>
+          <span class="fact">KV: learn-mcp-step-02-notes</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> create, get, list and delete round trip</li>
+            <li><b>Live</b> bad tag rejected with a message naming the rule</li>
+            <li><b>Live</b> 10 concurrent creates produced unique ids</li>
+            <li class="warn"><b>Finding</b> KV eventual consistency returned a stale count on the first read after writes, correct on retry. Recorded in NOTES.</li>
+            <li class="warn"><b>Not verified</b> Claude and ChatGPT connector screenshots</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- STEP:03 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">03</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Resources and prompts <span class="sub">the other two primitives</span></h3>
+        <p class="live">learn-mcp-step-03.proximalinkpk.workers.dev/mcp</p>
+        <p>Each note published as <code>note://{id}</code>, with list and read callbacks, an id completion, a missing-resource protocol error, and one <code>summarize_notes</code> prompt.</p>
+        <div class="facts">
+          <span class="fact">10 tests</span>
+          <span class="fact">resource template + prompt</span>
+          <span class="fact">list-changed notification</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> resources/list showed note://&lt;id&gt;</li>
+            <li><b>Live</b> resources/read returned text with mimeType text/plain</li>
+            <li><b>Live</b> resources/templates/list showed note://{id}</li>
+            <li><b>Live</b> unknown resource returned JSON-RPC -32602</li>
+            <li><b>Live</b> summarize_notes rendered with and without a tag</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- STEP:04 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">04</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Authentication <span class="sub">Better Auth, D1, companies and roles</span></h3>
+        <p class="live">learn-mcp-step-04.proximalinkpk.workers.dev/mcp</p>
+        <p>OAuth 2.1 authorization server inside the Worker. Every call carries a token; the company and role are resolved from it and re-read from D1 on each request. Notes keyed by company and user.</p>
+        <div class="facts">
+          <span class="fact">8 tests</span>
+          <span class="fact">CIMD + DCR fallback</span>
+          <span class="fact">org plugin, member and admin</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> unauthenticated /mcp returned 401 with resource_metadata</li>
+            <li><b>Live</b> forged bearer token returned 401</li>
+            <li><b>Live</b> protected resource and authorization server metadata returned 200</li>
+            <li class="bad"><b>Fixed during review</b> sign-in and consent accepted POSTs from any origin, which is login CSRF. Same-origin check, regression test and a live 403 now close it. See the review log.</li>
+            <li><b>Tests</b> full authorization-code + PKCE flow, cross-user note denied, member denied admin tool</li>
+            <li class="warn"><b>Known gap</b> open Dynamic Client Registration, email verification off</li>
+            <li class="warn"><b>Not verified</b> real Claude or ChatGPT sign-in screenshot</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- STEP:05 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">05</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Relational data <span class="sub">Neon Postgres, 1NF to 3NF</span></h3>
+        <p class="live">learn-mcp-step-05.proximalinkpk.workers.dev/mcp</p>
+        <p>A year of flat sales data normalized into customers, categories, products, orders and order_items. Every key and foreign key carries the company. Ten fixed business questions, plus a flat-versus-normalized comparison.</p>
+        <div class="facts">
+          <span class="fact">20 tests</span>
+          <span class="fact">4 migrations</span>
+          <span class="fact">7 tables including staging</span>
+          <span class="fact">pgvector 0.8.7 enabled</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> real OAuth flow issued a token</li>
+            <li><b>Live</b> monthly_revenue returned 12 rows, total 4098.87 for a seeded company</li>
+            <li><b>Live</b> the same call returned 0 rows for a fresh company</li>
+            <li><b>Live</b> a SQL string passed as the question was rejected by the enum</li>
+            <li class="warn"><b>Note</b> compare_designs supports 3 of the 10 questions</li>
+            <li class="warn"><b>Deviation</b> separate databases step_05 and step_05_test instead of Neon branches</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- STEP:06 -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">06</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Production data access <span class="sub">Hyperdrive, writes, row-level security</span></h3>
+        <p class="live">learn-mcp-step-06.proximalinkpk.workers.dev/mcp</p>
+        <p>The database now enforces the tenant boundary. A least-privilege Postgres role, forced RLS on every business table, and one transaction helper that sets the company before any query runs.</p>
+        <div class="facts">
+          <span class="fact">35 tests, twice green</span>
+          <span class="fact">7 tools</span>
+          <span class="fact">7 tables under forced RLS</span>
+          <span class="fact">Hyperdrive caching off</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Role</b> app_connector: no superuser, no BYPASSRLS, owns 0 relations, no CREATE, no TRUNCATE</li>
+            <li><b>Policies</b> USING and WITH CHECK both compare org_id to app.tenant_id on all 7 tables</li>
+            <li><b>Hyperdrive</b> origin app_connector, database step_06, caching disabled</li>
+            <li><b>Secrets</b> the Worker holds only BETTER_AUTH_SECRET; no database URL</li>
+            <li><b>Live</b> list_orders paged with a stable cursor</li>
+            <li><b>Live</b> get_sales_summary returned 12 months ending 2025-12</li>
+            <li><b>Live</b> create_order wrote ORD-20260601-73150660, total 6.80, visible on the next list</li>
+            <li><b>Live</b> a fresh company saw 0 orders and 0 summary rows on the same Worker</li>
+            <li class="bad"><b>Fixed during review</b> the suite was red on workerd DNS, not on SQL. A three-attempt connect retry, the direct Neon host in tests and one Vitest retry produced 35/35 twice with no retry used. See the review log.</li>
+            <li class="warn"><b>Not verified</b> Claude and ChatGPT screenshots</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- STEP:07 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">07</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Multi-tenancy <span class="sub">one server, two isolation tiers</span></h3>
+        <p class="live">learn-mcp-step-07.proximalinkpk.workers.dev/mcp</p>
+        <p>One tenant context resolved per request from the verified token, with membership and role re-read from D1. Pool companies share a Neon database behind forced RLS; enterprise companies are routed to their own database through a second Hyperdrive. Settings are cached in KV under <code>org:&lt;orgId&gt;:settings</code>.</p>
+        <div class="facts">
+          <span class="fact">53 tests, 4 files</span>
+          <span class="fact">5 company tools</span>
+          <span class="fact">2 Hyperdrive routes</span>
+          <span class="fact">7 migrations</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> enterprise marker row existed only in step_07_enterprise, 0 rows in step_07</li>
+            <li><b>Live</b> pool company saw 0 enterprise orders and 0 enterprise settings</li>
+            <li><b>Live</b> using an enterprise customer id as a pool company returned a not-found error</li>
+            <li><b>Live</b> member settings update refused, removed member's next call returned 403</li>
+            <li><b>DB</b> RLS forced on tenants and company_settings in all four databases</li>
+            <li><b>DB</b> app_connector can read tenants, cannot insert, update or delete</li>
+            <li class="bad"><b>Fixed during review</b> the routing table was writable by the runtime. Migration 007 revokes writes. See review log.</li>
+            <li class="warn"><b>Not implemented</b> SSO is documented only. Invitations create a row, no email is sent.</li>
+            <li class="warn"><b>Not verified</b> Claude and ChatGPT screenshots</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:07 END -->
+
+    <!-- STEP:08 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">08</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Search by meaning <span class="sub">pgvector under the same tenant rules</span></h3>
+        <p class="live">learn-mcp-step-08.proximalinkpk.workers.dev/mcp</p>
+        <p>Passages and 1,024-dimension embeddings live in the step schema with forced row-level security. Search cites the document and line, abstains below the threshold, finds products by description, and lets admins replace a policy document in one transaction.</p>
+        <div class="facts">
+          <span class="fact">59 tests</span>
+          <span class="fact">bge-m3 on Workers AI</span>
+          <span class="fact">10/10 found in top three</span>
+          <span class="fact">2/2 correct abstentions</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>DB</b> 11 business tables in step_08, all with forced RLS and a tenant_isolation policy</li>
+            <li><b>DB</b> app_connector reads tenants and passages, cannot update the routing table</li>
+            <li><b>Live</b> company A cited its 15 percent rule, company B cited its 10 percent rule</li>
+            <li><b>Live</b> an off-topic question returned abstained true</li>
+            <li><b>Live</b> product search returned butter, milk, yogurt and cheddar for a cold-storage question</li>
+            <li><b>Live</b> admin document add replaced a document, two passages, searchable</li>
+            <li><b>Live</b> enterprise rows existed only in bootcamp_enterprise, not in bootcamp</li>
+            <li class="warn"><b>Not verified</b> Claude screenshot and defence video for this step</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:08 END -->
+
+    <!-- STEP:09 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">09</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Generative UI <span class="sub">React widgets inside the client</span></h3>
+        <p class="live">learn-mcp-step-09.proximalinkpk.workers.dev/mcp</p>
+        <p>Three MCP Apps widgets are served as self-contained <code>ui://</code> resources, with React 19 and the apps SDK bundled inline. <code>list_orders</code>, <code>get_sales_summary</code> and <code>show_order_form</code> point at their widget through <code>_meta.ui.resourceUri</code>, and the order form can call <code>create_order</code> back through the host.</p>
+        <div class="facts">
+          <span class="fact">64 tests</span>
+          <span class="fact">3 widgets</span>
+          <span class="fact">16 tools</span>
+          <span class="fact">214 KiB gzip each</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> all three ui:// resources returned text/html;profile=mcp-app</li>
+            <li><b>Live</b> order-form bundle has a doctype, calls create_order, and loads no external script</li>
+            <li><b>Live</b> widget callback create_order wrote ORD-20261128-B4FC4839 for 241.00</li>
+            <li><b>Live</b> company A saw its order, company B saw none</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401 with resource_metadata</li>
+            <li><b>DB</b> 11 of 12 tables in step_09 forced under RLS, 11 policies, connector cannot truncate or change tenants</li>
+            <li class="warn"><b>Not verified</b> no host session: the iframe, theming and a real button click are untested. Claude and ChatGPT screenshots are missing.</li>
+            <li class="warn"><b>Open</b> 214 KiB gzipped per widget is above the bootcamp's small-payload guidance</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:09 END -->
+
+
+
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Open items</h2>
+      <span class="section-note">things the code cannot prove alone</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Why it matters</th><th>Gate</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Client screenshots</td>
+          <td>Every step needs claude.png and chatgpt.png in its folder. Curl proves the protocol; it does not prove the connector UI or model behaviour.</td>
+          <td>You connect the live URL in Claude and ChatGPT</td>
+        </tr>
+        <tr>
+          <td>Neon branches</td>
+          <td>The bootcamp wants one branch per step. Branch creation needs the Neon CLI login. Separate databases are used instead and give the same isolation.</td>
+          <td>Run <code>~/.npm-global/bin/neon login</code></td>
+        </tr>
+        <tr>
+          <td>Step 05 auth database</td>
+          <td>Step 05 shares step 04's D1. Steps 06 and 07 have their own. It works, but it is inconsistent.</td>
+          <td>Optional cleanup later</td>
+        </tr>
+        <tr>
+          <td>Stripe and Anthropic keys</td>
+          <td>Step 20 needs Stripe test mode, step 17 needs an API key for the eval script. Neither is on this machine.</td>
+          <td>Before step 17</td>
+        </tr>
+        <tr>
+          <td>Project defence videos</td>
+          <td>Steps 4, 8, 10, 15, 18 and 21 require a short recorded defence.</td>
+          <td>You record, after each milestone</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="next">
+      <div class="k">Build scope</div>
+      <p><strong>Stops at step 09.</strong> Steps 10 to 21, including skills, Durable Objects, Queues, Workflows, Tasks, Events, billing and the capstone, are not built in this fork.</p>
+    </div>
+    <div class="stamp">
+      <strong>Report rule</strong><br>
+      Nothing is marked shipped on code alone.<br>
+      Every claim here traces to a command, a test or a live response.<br>
+      Client-verified items are marked separately and none exist yet.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
