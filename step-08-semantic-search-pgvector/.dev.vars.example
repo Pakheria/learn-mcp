@@ -1,0 +1,47 @@
+# Local environment variables for `wrangler dev` only. Copy to .dev.vars.
+# Generate a secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-generated-secret
+# The origin Better Auth uses as its OAuth issuer. Tokens are bound to
+# <BETTER_AUTH_URL>/mcp, so it must match the URL the MCP client connects to.
+BETTER_AUTH_URL=http://localhost:8787
+# Neon Postgres: the business database. Create a project and copy its
+# connection string here. Keep the sign-in data in D1, not in this database.
+# This is the OWNER connection, used only by migrations and the seed scripts.
+DATABASE_URL=postgresql://user:password@host/db?sslmode=require
+# The owner connection to the same branch over the non-pooler host. Hyperdrive
+# points at this host, because Hyperdrive does its own pooling.
+DATABASE_URL_DIRECT=postgresql://user:password@host-no-pooler/db?sslmode=require
+# A separate Neon database for `npm test`. Tests write real rows, so never
+# point this at the database your deployed Worker uses.
+DATABASE_URL_TEST=postgresql://user:password@host/db_test?sslmode=require
+
+# The least-privilege role the Worker connects as (migration 005 creates it,
+# db/setup-role.mjs gives it this password). 24+ characters of A-Z a-z 0-9 _ -.
+APP_CONNECTOR_PASSWORD=replace-with-a-generated-secret
+# The same role's connections. The Worker only ever sees these through
+# Hyperdrive; they are listed here for local dev, tests and the data matrix.
+DATABASE_URL_CONNECTOR=postgresql://app_connector:password@host-no-pooler/db?sslmode=require
+DATABASE_URL_TEST_CONNECTOR=postgresql://app_connector:password@host-no-pooler/db_test?sslmode=require
+# `wrangler dev` resolves the HYPERDRIVE binding to this local connection.
+WRANGLER_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://app_connector:password@host-no-pooler/db_test?sslmode=require
+
+# The enterprise tier (step 7): a second Neon database with the same schema,
+# reached through the HYPERDRIVE_ENTERPRISE Hyperdrive config. This is an OWNER
+# connection, used only by migrations and the seed scripts.
+ENTERPRISE_DATABASE_URL=postgresql://user:password@host/db_enterprise?sslmode=require
+# The same database for `npm test`, never the one the deployed Worker uses.
+ENTERPRISE_DATABASE_URL_TEST=postgresql://user:password@host/db_enterprise_test?sslmode=require
+# The connector role's connections to the enterprise database.
+ENTERPRISE_DATABASE_URL_CONNECTOR=postgresql://app_connector:password@host-no-pooler/db_enterprise?sslmode=require
+ENTERPRISE_DATABASE_URL_TEST_CONNECTOR=postgresql://app_connector:password@host-no-pooler/db_enterprise_test?sslmode=require
+
+# This step keeps its tables in one Postgres schema inside the shared bootcamp
+# databases. It must match /^step_[0-9]{2}$/ and never comes from tool input.
+STEP_SCHEMA=step_08
+# ai uses Workers AI bge-m3; test is the deterministic embedder for unit tests.
+EMBEDDER=ai
+# `npm run embed` writes real bge-m3 vectors through the Workers AI REST API.
+# Create a token with Workers AI Read, or leave the token blank and rely on a
+# local `wrangler login` during development.
+CLOUDFLARE_ACCOUNT_ID=replace-with-your-account-id
+CLOUDFLARE_API_TOKEN=replace-with-a-workers-ai-token
