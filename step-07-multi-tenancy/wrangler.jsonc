@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "vars": {
+    // The worker's public origin. Better Auth uses it as the OAuth issuer, and
+    // access tokens are bound to `<BETTER_AUTH_URL>/mcp` as their audience.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.proximalinkpk.workers.dev"
+  },
+  "d1_databases": [
+    {
+      // This step's own auth database. Never share a D1 database between
+      // steps: a later auth migration would break an earlier graded step.
+      "binding": "DB",
+      "database_name": "learn-mcp-step-07-auth",
+      "database_id": "b075ce63-d5bc-4577-a763-84cc3add6798",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache. Every key starts with org:<orgId>:, so two
+      // companies can never share an entry.
+      "binding": "SETTINGS_KV",
+      "id": "117bdc0c44c541d083c4befbf410f4d0"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // The pool tier: shared Postgres in front of the step_07 Neon branch; the
+      // origin is the least-privilege app_connector role. Query caching was
+      // disabled when this config was created (--caching-disabled), because a
+      // cached answer does not see the per-transaction company id.
+      "binding": "HYPERDRIVE",
+      "id": "107a135427db4e4a9f92ece2288d061d"
+    },
+    {
+      // The enterprise tier: a second Hyperdrive config pointing at the
+      // dedicated step_07_enterprise database, same connector role, no caching.
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "f491923767b34fe1b1b05ff3c78415f6"
+    }
+  ]
+}
