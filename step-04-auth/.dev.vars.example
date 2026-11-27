@@ -1,0 +1,6 @@
+# Local environment variables for `wrangler dev` only. Copy to .dev.vars.
+# Generate a secret with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-generated-secret
+# The origin Better Auth uses as its OAuth issuer. Tokens are bound to
+# <BETTER_AUTH_URL>/mcp, so it must match the URL the MCP client connects to.
+BETTER_AUTH_URL=http://localhost:8787

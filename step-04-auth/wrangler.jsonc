@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "vars": {
+    // The worker's public origin. Better Auth uses it as the OAuth issuer, and
+    // access tokens are bound to `<BETTER_AUTH_URL>/mcp` as their audience.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-04.proximalinkpk.workers.dev"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "e04d653aa0a04f4784d563a606534966"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-04-auth",
+      "database_id": "c1d90f3a-5a92-4b5a-beb5-73432028c0a5",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
