@@ -1,0 +1,92 @@
+import { env } from "cloudflare:workers";
+import { Client } from "pg";
+
+/**
+ * Anything that can run SQL. Tool code only ever sees this, so it cannot tell
+ * whether it holds a pooled connection or a transaction, and it never gets a
+ * connection without the company already set.
+ */
+export interface Queryable {
+  query(
+    text: string,
+    values?: unknown[],
+  ): Promise<{ rows: Record<string, unknown>[] }>;
+}
+
+/**
+ * Hyperdrive hands out a connection string per request and pools the real
+ * Postgres connections itself, so a short-lived Client per tool call is cheap.
+ * The Worker never uses the Neon HTTP driver: row-level security needs a
+ * session-scoped transaction, and the HTTP driver cannot hold one.
+ */
+function connect(): Client {
+  return new Client({
+    connectionString: env.HYPERDRIVE.connectionString,
+    // A stuck route must fail the call instead of holding the request forever.
+    connectionTimeoutMillis: 15_000,
+  });
+}
+
+/**
+ * Opens one connection, retrying a failed connect twice.
+ *
+ * Workerd occasionally fails the first DNS lookup for the Neon host with
+ * "Temporary failure in name resolution" when a test run opens many short
+ * connections. A fresh Client plus a short backoff clears it. Query failures
+ * are never retried here, so a real SQL error still reaches the caller.
+ */
+async function openClient(): Promise<Client> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const client = connect();
+    // pg-cloudflare can report "socket has been closed" while end() tears the
+    // stream down, after the last query settled. That is teardown noise; a real
+    // query failure reaches the caller through the query promise itself.
+    client.on("error", () => undefined);
+    try {
+      await client.connect();
+      return client;
+    } catch (error) {
+      lastError = error;
+      await client.end().catch(() => undefined);
+      await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+}
+
+function wrap(client: Client): Queryable {
+  return {
+    query: (text, values) => client.query(text, values ?? []),
+  };
+}
+
+/**
+ * Runs one tool's database work in a transaction that starts by telling
+ * Postgres which company is asking.
+ *
+ * `set_config(..., true)` is transaction-local, so the setting disappears at
+ * COMMIT and a pooled connection can never carry one company's id into the
+ * next call (book lesson 19.9). Every statement the callback runs is filtered
+ * by the row-level security policy for `app_connector`, and a statement that
+ * somehow runs outside this helper sees no rows at all, because the policy
+ * compares against an unset `app.tenant_id`.
+ */
+export async function forTenant<T>(
+  orgId: string,
+  work: (db: Queryable) => Promise<T>,
+): Promise<T> {
+  const client = await openClient();
+  try {
+    await client.query("BEGIN");
+    await client.query("SELECT set_config('app.tenant_id', $1, true)", [orgId]);
+    const result = await work(wrap(client));
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    await client.end();
+  }
+}

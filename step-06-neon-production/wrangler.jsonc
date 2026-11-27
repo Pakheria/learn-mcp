@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "vars": {
+    // The worker's public origin. Better Auth uses it as the OAuth issuer, and
+    // access tokens are bound to `<BETTER_AUTH_URL>/mcp` as their audience.
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.proximalinkpk.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-06-auth",
+      "database_id": "0c2731cb-74a9-4c0f-8c38-5f4a65bdf116",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // Pooled Postgres in front of the Neon branch; the origin is the
+      // least-privilege app_connector role. Query caching was disabled when
+      // this config was created (wrangler hyperdrive create --caching-disabled),
+      // because a cached answer does not see the per-transaction company id.
+      "binding": "HYPERDRIVE",
+      "id": "3c3a99c32e294e959eb53a557bb67342"
+    }
+  ]
+}
