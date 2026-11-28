@@ -1,0 +1,27 @@
+{
+  "threshold": 0.42,
+  "companies": {
+    "a": {
+      "variant": "standard",
+      "questions": [
+        { "id": "a1", "question": "What discount can repeat customers get, and what is the maximum percent?", "expected": { "documentId": "sales-discounts", "line": 2 } },
+        { "id": "a2", "question": "Can a new customer get a discount, and how much percent?", "expected": { "documentId": "sales-discounts", "line": 1 } },
+        { "id": "a3", "question": "Who must approve a discount above the limit?", "expected": { "documentId": "sales-discounts", "line": 3 } },
+        { "id": "a4", "question": "Can I return an opened item, and within how many days?", "expected": { "documentId": "returns-policy", "line": 2 } },
+        { "id": "a5", "question": "What is the standard credit term in days?", "expected": { "documentId": "credit-terms", "line": 1 } },
+        { "id": "a6", "question": "Who won the football World Cup in 2018?", "expected": "abstain" }
+      ]
+    },
+    "b": {
+      "variant": "conservative",
+      "questions": [
+        { "id": "b1", "question": "What discount can repeat customers get, and what is the maximum percent?", "expected": { "documentId": "sales-discounts", "line": 2 } },
+        { "id": "b2", "question": "Can a new customer get a discount, and how much percent?", "expected": { "documentId": "sales-discounts", "line": 1 } },
+        { "id": "b3", "question": "Who must approve a discount above the limit?", "expected": { "documentId": "sales-discounts", "line": 3 } },
+        { "id": "b4", "question": "Can I return an unopened product when I have a receipt?", "expected": { "documentId": "returns-policy", "line": 1 } },
+        { "id": "b5", "question": "What deposit is needed for a large order?", "expected": { "documentId": "credit-terms", "line": 2 } },
+        { "id": "b6", "question": "What is the weather in Karachi tomorrow?", "expected": "abstain" }
+      ]
+    }
+  }
+}
