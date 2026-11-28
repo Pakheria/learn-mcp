@@ -1,0 +1,72 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-11",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-11.proximalinkpk.workers.dev",
+    "STEP_SCHEMA": "step_11",
+    "EMBEDDER": "ai"
+  },
+  // The widget build writes one self-contained .html file per widget. Wrangler
+  // imports them as text at bundle time, so the Worker serves the built HTML
+  // from its own deployment and never from a dev server.
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["src/widgets/*.html"],
+      "fallthrough": true
+    },
+    {
+      // The shared skill's SKILL.md ships inside the Worker as text, next to
+      // the tools it describes, so the deployed skill is the reviewed one.
+      "type": "Text",
+      "globs": ["**/*.md"],
+      "fallthrough": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-shared-auth",
+      "database_id": "c1ebe221-d5e6-45da-8e7f-5fd4d1d4bd97",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache for this step. Every key starts with
+      // org:<orgId>:, and the namespace is this step's own, so no cached row
+      // from another step's schema (or another company) can be read here.
+      "binding": "SETTINGS_KV",
+      "id": "c4a8d0e638794fb7bb389da6349bd9cb"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "02263e7f3559462e8679fdc5ae1063fc"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "8de5c566977d45fa83195001c8a66751"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

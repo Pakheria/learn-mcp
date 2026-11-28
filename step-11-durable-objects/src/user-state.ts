@@ -1,0 +1,106 @@
+import { DurableObject } from "cloudflare:workers";
+
+export interface DraftItem {
+  productId: string;
+  quantity: number;
+}
+
+export interface Draft {
+  customerId: string;
+  orderDate: string;
+  status: string;
+  items: DraftItem[];
+}
+
+interface RateWindow {
+  windowStart: number;
+  count: number;
+}
+
+const RATE_LIMIT = 20;
+const RATE_WINDOW_MS = 60_000;
+const DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * One Durable Object per signed-in user. Holds a draft order being built over
+ * several tool calls and a per-user rate-limit counter. Storage is the SQLite
+ * backend required on the free plan, so reads and writes for one name are
+ * strongly consistent.
+ */
+export class UserState extends DurableObject {
+  private async readDraft(): Promise<Draft | null> {
+    return (await this.ctx.storage.get<Draft>("draft")) ?? null;
+  }
+
+  private async writeDraft(draft: Draft): Promise<void> {
+    await this.ctx.storage.put("draft", draft);
+    await this.ctx.storage.put("lastTouch", Date.now());
+    // Reset the expiry timer every time the draft changes hands.
+    await this.ctx.storage.setAlarm(Date.now() + DRAFT_TTL_MS);
+  }
+
+  async getDraft(): Promise<Draft | null> {
+    return this.readDraft();
+  }
+
+  async addToDraft(input: {
+    customerId: string;
+    productId: string;
+    quantity: number;
+    orderDate?: string | undefined;
+    status?: string | undefined;
+  }): Promise<Draft> {
+    const now = new Date().toISOString().slice(0, 10);
+    let draft = await this.readDraft();
+    if (draft === null) {
+      draft = {
+        customerId: input.customerId,
+        orderDate: input.orderDate ?? now,
+        status: input.status ?? "draft",
+        items: [],
+      };
+    } else if (draft.customerId !== input.customerId) {
+      throw new Error(
+        `Draft already belongs to customer ${draft.customerId}; clear it first.`,
+      );
+    }
+    draft.items.push({ productId: input.productId, quantity: input.quantity });
+    if (input.orderDate) draft.orderDate = input.orderDate;
+    if (input.status) draft.status = input.status;
+    await this.writeDraft(draft);
+    return draft;
+  }
+
+  async clearDraft(): Promise<void> {
+    await this.ctx.storage.delete("draft");
+    await this.ctx.storage.delete("lastTouch");
+    await this.ctx.storage.deleteAlarm();
+  }
+
+  async checkRateLimit(): Promise<{ allowed: boolean; retryAfter: number }> {
+    const now = Date.now();
+    let window = await this.ctx.storage.get<RateWindow>("rateWindow");
+    if (window === null || window === undefined || now - window.windowStart >= RATE_WINDOW_MS) {
+      window = { windowStart: now, count: 0 };
+    }
+    if (window.count >= RATE_LIMIT) {
+      const retryAfter = Math.max(
+        1,
+        Math.ceil((window.windowStart + RATE_WINDOW_MS - now) / 1000),
+      );
+      await this.ctx.storage.put("rateWindow", window);
+      return { allowed: false, retryAfter };
+    }
+    window.count += 1;
+    await this.ctx.storage.put("rateWindow", window);
+    return { allowed: true, retryAfter: 0 };
+  }
+
+  async alarm(): Promise<void> {
+    const lastTouch = await this.ctx.storage.get<number>("lastTouch");
+    if (lastTouch !== undefined && Date.now() - lastTouch >= DRAFT_TTL_MS) {
+      await this.ctx.storage.delete("draft");
+      await this.ctx.storage.delete("lastTouch");
+    }
+  }
+}
