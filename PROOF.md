@@ -29,16 +29,20 @@ Checked on 27 November 2026.
 
 | Step | Code | Committed | Claude SS | ChatGPT SS | Defence | Tag |
 | --- | --- | --- | --- | --- | --- | --- |
-| 00 readiness | done | no | n/a | n/a | n/a | n/a |
-| 01 hello world | done | no | yes (27 Nov) | blocked by plan | n/a | no |
-| 02 tool design | done | no | yes (27 Nov) | blocked by plan | n/a | no |
-| 03 resources | done | no | no | no | n/a | no |
-| 04 auth | done | no | yes (27 Nov) | blocked by plan | required, missing | no |
-| 05 neon | done | no | no | no | n/a | no |
-| 06 production | done | no | no | no | n/a | no |
-| 07 multi-tenancy | done | no | no | blocked by plan | n/a | no |
-| 08 semantic search | done | no | no | blocked by plan | required, missing | no |
-| 09 generative UI | done | no | no | blocked by plan | n/a | no |
+| 00 readiness | done | yes | n/a | n/a | n/a | n/a |
+| 01 hello world | done | yes | yes (27 Nov) | blocked by plan | n/a | no |
+| 02 tool design | done | yes | yes (27 Nov) | blocked by plan | n/a | no |
+| 03 resources | done | yes | no | no | n/a | no |
+| 04 auth | done | yes | yes (27 Nov) | blocked by plan | required, missing | no |
+| 05 neon | done | yes | no | no | n/a | no |
+| 06 production | done | yes | no | no | n/a | no |
+| 07 multi-tenancy | done | yes | no | blocked by plan | n/a | no |
+| 08 semantic search | done | yes | no | blocked by plan | required, missing | no |
+| 09 generative UI | done | yes | no | blocked by plan | n/a | no |
+| 10 skills over MCP | done | yes | no | blocked by plan | required, missing | no |
+| 11 durable objects | done | yes | no | blocked by plan | n/a | no |
+| 12 queues | done | yes | no | blocked by plan | n/a | no |
+| 13 workflows | done | yes | no | blocked by plan | n/a | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
@@ -158,6 +162,42 @@ Show my orders as a table, then show my sales as a chart. Then open the order fo
 
 The shots must show the widget rendering inside Claude, not only the tool result. This is the first step where a raw tool call is not enough.
 
+### Step 10
+
+```text
+Use my monthly-sales-review skill, then show me the company playbook skill. Update my playbook as an admin and read it again.
+```
+
+The shots must show the skill list and the company playbook containing only that company's text.
+
+Defence video required.
+
+### Step 11
+
+```text
+Add PRD-001 and PRD-002 to my draft order for customer CUS-001, show my draft, then clear it.
+```
+
+The shots must show the draft surviving across calls and the rate-limit message if it trips.
+
+### Step 12
+
+```text
+Import this CSV in the background: customer_email,product_name,quantity,order_date,status
+bluearea@example.com,Butter 250g,2,2026-11-01,pending
+Then poll the import status until it finishes.
+```
+
+The shots must show the import id, the finished status and the created order.
+
+### Step 13
+
+```text
+Start a 2025 sales report. Poll its status until it waits for approval, approve it, then poll until it is published.
+```
+
+The shots must show the waiting_approval state, the approval, and the published summary.
+
 ## Step 04 defence video outline
 
 Five minutes, your voice, screen recording. Do not read a script. Show these in order:
@@ -186,7 +226,7 @@ Do not tag a step before its screenshots are committed. Do not submit a step who
 
 ## Build scope
 
-Build stops after step 09, per instruction on 28 November 2026. Steps 10 to 21 are not built. The capstone, billing, Queues, Workflows, Tasks and Events remain out of scope for this fork.
+Build stops after step 13. Steps 14 to 21 are not built. The capstone, billing, Tasks and Events remain out of scope. The capstone, billing, Queues, Workflows, Tasks and Events remain out of scope until reached.
 
 ## Deadline
 

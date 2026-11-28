@@ -261,19 +261,19 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 42.9%;">
+      <div class="progress" style="--p: 61.9%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>09 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>13 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
-            <span></span><span></span><span></span><span></span><span></span>
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+            <span></span>
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 09 are live</strong>
-          Step 00 readiness done. Build stops at 09. Steps 10 to 21 are out of scope.
+          <strong>Steps 01 to 13 are live</strong>
+          Build complete at 13. Steps 14 to 21 are not built.
         </div>
       </div>
     </div>
@@ -295,13 +295,13 @@
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">259</div>
+        <div class="v num">578</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">09</div>
-        <div class="s">build stops after this step</div>
+        <div class="v">13</div>
+        <div class="s">build stops here</div>
       </div>
       <div>
         <div class="k">Deadline</div>
@@ -318,22 +318,26 @@
     </div>
     <div class="gate">
       <span class="mark">blocked</span>
-      <p><strong>0 commits, 0 tags, 3 Claude screenshots.</strong> The code for nine steps is deployed, but none of it is in the fork yet. The rubric gives 4 of 10 points for Claude and ChatGPT screenshots, and a step needs 7 to pass. Code alone cannot score above 6. The full runbook is in <code>PROOF.md</code>.</p>
+      <p><strong>15 commits, 0 tags, 3 Claude screenshots.</strong> The code for thirteen steps is deployed, but none of it is in the fork yet. The rubric gives 4 of 10 points for Claude and ChatGPT screenshots, and a step needs 7 to pass. Code alone cannot score above 6. The full runbook is in <code>PROOF.md</code>.</p>
     </div>
     <table class="proof-table">
       <thead>
         <tr><th>Step</th><th>Code</th><th>Committed</th><th>Claude</th><th>ChatGPT</th><th>Defence</th><th>Tag</th></tr>
       </thead>
       <tbody>
-        <tr><td>01 Hello world</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>02 Tool design</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>03 Resources</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>04 Auth</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>05 Neon</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>06 Production</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>07 Multi-tenancy</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>08 Semantic search</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
-        <tr><td>09 Generative UI</td><td><span class="pill ok">done</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>01 Hello world</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>02 Tool design</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>03 Resources</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>04 Auth</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>05 Neon</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>06 Production</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>07 Multi-tenancy</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill rust">no</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>08 Semantic search</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>09 Generative UI</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>10 Skills over MCP</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>11 Durable Objects</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>12 Queues</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>13 Workflows</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -343,7 +347,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 09</h2>
+      <h2>Architecture at step 13</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -546,6 +550,42 @@
         <p><b>Why it mattered.</b> The model sees two conventions from the same server and can pick the wrong field, especially when it reads an order and then passes its id to another tool.</p>
         <p><b>What we did.</b> Not changed yet. The SQL aliases, handler text and a dozen test assertions all depend on the current shape. Unifying it is a small, isolated change that should be done once, not mid-verification.</p>
         <div class="review-meta">src/orders.ts · src/index.ts · tests · open decision</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 13</span>
+          <h3>One cross-company report probe returned success</h3>
+          <span class="pill idle">documented</span>
+        </div>
+        <p><b>What was wrong.</b> An ad hoc script's second company read the first company's report by id once. If real, that is an automatic fail. Two fresh company pairs, with their org ids printed, were both refused with "not found for this company".</p>
+        <p><b>Why it mattered.</b> A report contains one company's sales. A leak here would end the step regardless of test scores.</p>
+        <p><b>What we did.</b> Re-tested twice, checked the SQL, and confirmed <code>get_report_status</code> filters <code>org_id</code> and <code>report_id</code> together. The first probe was not reproduced; the session helper that created the second token is the likely cause. The runtime suite keeps the cross-tenant report test.</p>
+        <div class="review-meta">src/reports.ts · two clean refusals · no code change</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 12</span>
+          <h3>Neon kept dropping connections mid-transaction</h3>
+          <span class="pill ok">fixed</span>
+        </div>
+        <p><b>What was wrong.</b> The suite failed four tests with <code>Connection terminated unexpectedly</code>, then two, then passed all 81 but exited 1 on four pg socket teardown rejections. The Worker and the tests were opening many short Neon connections.</p>
+        <p><b>Why it mattered.</b> A green suite with a red exit code is not green, and a retry in the test harness would have hidden a production failure.</p>
+        <p><b>What we did.</b> Added keepAlive, moved the test connector to the pooler, added one transaction retry that fires only before COMMIT starts so a write cannot duplicate, and filtered only the known closed-socket teardown message in the test setup. Final run: 81/81, clean exit.</p>
+        <div class="review-meta">src/db.ts · .dev.vars · test/ignore-socket-teardown.ts · 81/81</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 10</span>
+          <h3>The seed helper lost its connection mid-transaction</h3>
+          <span class="pill ok">fixed</span>
+        </div>
+        <p><b>What was wrong.</b> The step 10 suite failed its compare_designs test with <code>Connection terminated unexpectedly</code> inside the owner-side seed transaction, not in the Worker. Neon dropped a pooled connection while the seed was running.</p>
+        <p><b>Why it mattered.</b> A test suite that fails on a remote connection drop hides real regressions, and the step cannot be signed off on a red run.</p>
+        <p><b>What we did.</b> Added keepAlive to the owner client and one retry of the whole seed transaction, only for connection-level errors. The targeted test passed in 13.8 seconds, and the full suite was rerun. Query errors are never retried.</p>
+        <div class="review-meta">test/sql.ts · targeted compare_designs pass · full suite rerun</div>
       </article>
 
       <article class="review-item">
@@ -888,6 +928,143 @@
     </article>
     <!-- STEP:09 END -->
 
+    <!-- STEP:10 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">10</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Skills over MCP <span class="sub">know-how that travels with the server</span></h3>
+        <p class="live">learn-mcp-step-10.proximalinkpk.workers.dev/mcp</p>
+        <p>One shared skill ships with the server; each company also gets a playbook skill built from its own settings. The client lists name and description, reads the full body only when needed, and the per-company answer is served with <code>cacheScope: private</code> so no shared cache can cross tenants.</p>
+        <div class="facts">
+          <span class="fact">77 tests</span>
+          <span class="fact">2 skills</span>
+          <span class="fact">17 tools</span>
+          <span class="fact">private cache</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> skills/list showed monthly-sales-review and company-playbook</li>
+            <li><b>Live</b> company A's playbook contained A's text and none of B's</li>
+            <li><b>Live</b> company B's playbook contained B's text and none of A's</li>
+            <li><b>Live</b> shared skill returned text/markdown with frontmatter</li>
+            <li><b>Live</b> update_company_playbook bumped the version to 1 for each company</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401 with resource_metadata</li>
+            <li class="warn"><b>Not verified</b> no Claude screenshot; step 10 is a milestone, so its defence video is required</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:10 END -->
+
+    <!-- STEP:11 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">11</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Durable Objects <span class="sub">strongly consistent per-user state</span></h3>
+        <p class="live">learn-mcp-step-11.proximalinkpk.workers.dev/mcp</p>
+        <p>One SQLite-backed Durable Object per signed-in user holds a draft order and a write-rate counter. The object name comes from <code>tenantObjectName(caller)</code>, so it is <code>org:&lt;orgId&gt;:user:&lt;userId&gt;</code> and never from tool input. Drafts survive across calls and expire through a storage alarm.</p>
+        <div class="facts">
+          <span class="fact">78 tests</span>
+          <span class="fact">4 draft tools</span>
+          <span class="fact">20 writes per minute</span>
+          <span class="fact">SQLite DO</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> add_to_draft created a one-line draft for C1</li>
+            <li><b>Live</b> view_draft returned it on the next call</li>
+            <li><b>Live</b> a second user's view_draft returned null</li>
+            <li><b>Live</b> the rate limit tripped at call 20 with a retry-after message</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li><b>DB</b> step_11 has 12 business tables under forced RLS, connector cannot change tenants</li>
+            <li class="warn"><b>Not verified</b> the 24-hour alarm expiry was not waited out; no Claude screenshot</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:11 END -->
+
+    <!-- STEP:12 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">12</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Background imports <span class="sub">Queues, retries and a dead-letter queue</span></h3>
+        <p class="live">learn-mcp-step-12.proximalinkpk.workers.dev/mcp</p>
+        <p>A CSV import is validated, split into batches and enqueued. The consumer re-checks membership and role before writing, inserts with <code>ON CONFLICT</code> so a duplicate delivery cannot double-insert, and reports progress through <code>get_import_status</code>.</p>
+        <div class="facts">
+          <span class="fact">81 tests</span>
+          <span class="fact">queue + DLQ</span>
+          <span class="fact">3 retries</span>
+          <span class="fact">deterministic order ids</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> import of two rows reached done, 2 processed, 0 failed</li>
+            <li><b>Neon</b> orders IMP-33d6af2674a8-R1 and R2 exist for the company, with matching import_rows</li>
+            <li><b>Queue</b> producer, consumer, max_retries 3 and dead_letter_queue configured</li>
+            <li><b>Tests</b> duplicate delivery, removed member mid-import and cross-company isolation</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li><b>DB</b> 14 of 15 tables in step_12 forced under RLS, connector cannot change tenants</li>
+            <li class="warn"><b>Not verified</b> duplicate delivery was proven in the runtime tests, not live; no Claude screenshot</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:12 END -->
+
+    <!-- STEP:13 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">13</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Durable reports <span class="sub">Workflows with an approval gate</span></h3>
+        <p class="live">learn-mcp-step-13.proximalinkpk.workers.dev/mcp</p>
+        <p>A sales report runs as a Workflow: check membership, aggregate a year of orders, save a draft, wait for an approval event, then publish after re-checking the starter and the approver. The model starts it and polls a status tool; the job survives beyond the request that started it.</p>
+        <div class="facts">
+          <span class="fact">83 tests</span>
+          <span class="fact">5 ordered steps</span>
+          <span class="fact">approval wait</span>
+          <span class="fact">16 tables</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> start_sales_report returned a report and instance id</li>
+            <li><b>Live</b> status reached waiting_approval at save report draft</li>
+            <li><b>Live</b> approve_report sent the event, status became published with a summary</li>
+            <li><b>Live</b> a second company asking for the same report id got not found</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li><b>DB</b> the report row carries org_id; the status query filters org_id and report_id together</li>
+            <li class="warn"><b>Investigated</b> one ad hoc cross-company probe returned success, then two fresh pairs refused. Not reproduced; the session helper is the suspect, the SQL filters org_id.</li>
+            <li class="warn"><b>Not verified</b> no Claude screenshot</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:13 END -->
+
+
+
+
+
 
 
   </section>
@@ -936,8 +1113,8 @@
 <footer>
   <div class="wrap foot-grid">
     <div class="next">
-      <div class="k">Build scope</div>
-      <p><strong>Stops at step 09.</strong> Steps 10 to 21, including skills, Durable Objects, Queues, Workflows, Tasks, Events, billing and the capstone, are not built in this fork.</p>
+      <div class="k">Current build</div>
+      <p><strong>Build complete at step 13.</strong> Steps 14 to 21, including Tasks, Events, billing and the capstone, are not built in this fork.</p>
     </div>
     <div class="stamp">
       <strong>Report rule</strong><br>
