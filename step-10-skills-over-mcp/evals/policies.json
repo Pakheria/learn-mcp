@@ -1,0 +1,42 @@
+{
+  "standard": {
+    "discountLimit": 15,
+    "documents": [
+      {
+        "documentId": "sales-discounts",
+        "title": "Sales discount policy",
+        "content": "1. New customers may receive a standard discount of 5 percent on their first order.\n2. Repeat customers may receive up to 15 percent discount on orders above 1000 in value.\n3. Any discount above 15 percent needs written approval from the regional manager."
+      },
+      {
+        "documentId": "returns-policy",
+        "title": "Returns policy",
+        "content": "1. Unopened goods may be returned within 30 days when the customer has a receipt.\n2. Opened items are accepted only when they are faulty, and the customer must report the fault within 14 days.\n3. Every return needs a return authorization number before the goods are sent back."
+      },
+      {
+        "documentId": "credit-terms",
+        "title": "Credit terms",
+        "content": "1. The standard credit term is 30 days from the invoice date.\n2. Orders above 5000 in value need a deposit of 50 percent before dispatch.\n3. Late payments incur interest of 2 percent per month until the balance is paid."
+      }
+    ]
+  },
+  "conservative": {
+    "discountLimit": 10,
+    "documents": [
+      {
+        "documentId": "sales-discounts",
+        "title": "Sales discount policy",
+        "content": "1. New customers may receive a standard discount of 5 percent on their first order.\n2. Repeat customers may receive up to 10 percent discount on orders above 1000 in value.\n3. Any discount above 10 percent needs written approval from the regional manager."
+      },
+      {
+        "documentId": "returns-policy",
+        "title": "Returns policy",
+        "content": "1. Unopened goods may be returned within 30 days when the customer has a receipt.\n2. Opened items are accepted only when they are faulty, and the customer must report the fault within 14 days.\n3. Every return needs a return authorization number before the goods are sent back."
+      },
+      {
+        "documentId": "credit-terms",
+        "title": "Credit terms",
+        "content": "1. The standard credit term is 30 days from the invoice date.\n2. Orders above 5000 in value need a deposit of 50 percent before dispatch.\n3. Late payments incur interest of 2 percent per month until the balance is paid."
+      }
+    ]
+  }
+}
