@@ -1,0 +1,86 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-21",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  // Workers Logs stores the audit line, and traces carry the custom spans
+  // around tools and database transactions.
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-21.proximalinkpk.workers.dev",
+    // The product's own Postgres schema. It comes only from here, never from a
+    // token, tool argument or request body.
+    "STEP_SCHEMA": "step_21"
+  },
+  // The widget build writes one self-contained .html file per widget. Wrangler
+  // imports them as text at bundle time, so the Worker serves the built HTML
+  // from its own deployment and never from a dev server.
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["src/widgets/*.html"],
+      "fallthrough": true
+    },
+    {
+      // The shared skill's SKILL.md ships inside the Worker as text, next to
+      // the tools it describes, so the deployed skill is the reviewed one.
+      "type": "Text",
+      "globs": ["**/*.md"],
+      "fallthrough": true
+    }
+  ],
+  "d1_databases": [
+    {
+      // Sign-in data. The account's D1 limit is full, so this product reuses
+      // the bootcamp-wide auth database that every later step shares (the same
+      // pattern DEPLOY.md documents). `wrangler d1 create` answered "maximum
+      // number of D1 databases for your account"; see NOTES.md.
+      "binding": "DB",
+      "database_name": "learn-mcp-shared-auth",
+      "database_id": "c1ebe221-d5e6-45da-8e7f-5fd4d1d4bd97",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache. Every key starts with org:<orgId>:, and the
+      // namespace belongs to this step alone.
+      "binding": "SETTINGS_KV",
+      "id": "50adf9e50cc74613beeb22d1dcccc314"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // stockroom_inventory, the least-privilege connector role.
+      "binding": "HYPERDRIVE",
+      "id": "54aaa5c48d2547cb936aa5e8c114dfda"
+    },
+    {
+      // The capstone sells no enterprise tier, so both tiers read the same
+      // database. A separate `learn-mcp-capstone-test` Hyperdrive config exists
+      // for the test database (d80bc33ea33b4d0cbc900f6e24a5494e); it is not
+      // bound here, so no production request can ever read test rows.
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "54aaa5c48d2547cb936aa5e8c114dfda"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        // The purchase-order draft built over several messages, and the
+        // per-user write limit. Named from the verified company and user.
+        "name": "REORDER_STATE",
+        "class_name": "ReorderState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ReorderState"]
+    }
+  ]
+}

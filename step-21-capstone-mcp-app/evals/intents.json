@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "step": 21,
+  "description": "Fifteen realistic intents from a stockroom worker and a manager, with the tool and the screen each should produce. A row expects a screen only when the question genuinely needs one.",
+  "prompts": [
+    {
+      "id": "i01",
+      "persona": "stockroom worker",
+      "prompt": "What is running low?",
+      "expected": {
+        "tools": ["list_low_stock"],
+        "widgets": ["ui://stockroom-inventory/stock-table.html"]
+      }
+    },
+    {
+      "id": "i02",
+      "persona": "stockroom worker",
+      "prompt": "Show me every product and how much we have.",
+      "expected": {
+        "tools": ["list_products"],
+        "widgets": ["ui://stockroom-inventory/stock-table.html"]
+      }
+    },
+    {
+      "id": "i03",
+      "persona": "manager",
+      "prompt": "How is the stockroom doing this month?",
+      "expected": {
+        "tools": ["get_inventory_kpis"],
+        "widgets": ["ui://stockroom-inventory/inventory-dashboard.html"]
+      }
+    },
+    {
+      "id": "i04",
+      "persona": "manager",
+      "prompt": "What is our stock worth and how many products are below their reorder point?",
+      "expected": {
+        "tools": ["get_inventory_kpis"],
+        "widgets": ["ui://stockroom-inventory/inventory-dashboard.html"]
+      }
+    },
+    {
+      "id": "i05",
+      "persona": "stockroom worker",
+      "prompt": "Which supplier sells the pistachio mix?",
+      "expected": {
+        "tools": ["list_suppliers"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i06",
+      "persona": "stockroom worker",
+      "prompt": "Open the reorder form so I can place an order myself.",
+      "expected": {
+        "tools": ["show_reorder_form"],
+        "widgets": ["ui://stockroom-inventory/reorder-form.html"]
+      }
+    },
+    {
+      "id": "i07",
+      "persona": "stockroom worker",
+      "prompt": "Prepare a purchase order for Karachi Beverage Co for this week.",
+      "expected": {
+        "tools": ["show_reorder_form"],
+        "widgets": ["ui://stockroom-inventory/reorder-form.html"]
+      }
+    },
+    {
+      "id": "i08",
+      "persona": "stockroom worker",
+      "prompt": "Add 20 bags of roasted peanuts to my draft order.",
+      "expected": {
+        "tools": ["add_to_reorder_draft"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i09",
+      "persona": "stockroom worker",
+      "prompt": "What is in my draft order right now?",
+      "expected": {
+        "tools": ["view_reorder_draft"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i10",
+      "persona": "stockroom worker",
+      "prompt": "Submit my draft as a purchase order.",
+      "expected": {
+        "tools": ["create_purchase_order"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i11",
+      "persona": "manager",
+      "prompt": "What is on order with our suppliers?",
+      "expected": {
+        "tools": ["list_purchase_orders"],
+        "widgets": ["ui://stockroom-inventory/purchase-order-card.html"]
+      }
+    },
+    {
+      "id": "i12",
+      "persona": "stockroom worker",
+      "prompt": "Show me purchase order PO-SEED-0005.",
+      "expected": {
+        "tools": ["get_purchase_order"],
+        "widgets": ["ui://stockroom-inventory/purchase-order-card.html"]
+      }
+    },
+    {
+      "id": "i13",
+      "persona": "stockroom worker",
+      "prompt": "The delivery for PO-SEED-0005 arrived, please book it in.",
+      "expected": {
+        "tools": ["receive_purchase_order"],
+        "widgets": ["ui://stockroom-inventory/purchase-order-card.html"]
+      }
+    },
+    {
+      "id": "i14",
+      "persona": "manager",
+      "prompt": "We counted 12 fewer bags of chai blend, correct the stock.",
+      "expected": {
+        "tools": ["adjust_stock"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i15",
+      "persona": "manager",
+      "prompt": "Who on my team can approve a large purchase order?",
+      "expected": {
+        "tools": ["list_company_members"],
+        "widgets": []
+      }
+    }
+  ]
+}

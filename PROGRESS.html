@@ -261,9 +261,9 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 95.2%;">
+      <div class="progress" style="--p: 100%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>20 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>21 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
             
@@ -272,7 +272,9 @@
             
             
             
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+          
           
           
           
@@ -282,8 +284,8 @@
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 20 are live</strong>
-          The capstone is not built.
+          <strong>All 21 steps are live</strong>
+          Build complete. Proof capture is the remaining work.
         </div>
       </div>
     </div>
@@ -300,18 +302,18 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">20</div>
+        <div class="v">21</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">1345</div>
+        <div class="v num">1397</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">20</div>
-        <div class="s">latest step built</div>
+        <div class="v">21</div>
+        <div class="s">build complete</div>
       </div>
       <div>
         <div class="k">Deadline</div>
@@ -355,6 +357,7 @@
         <tr><td>18 Deploy</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>19 Dashboard</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>20 Billing</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">needs Stripe key</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>21 Capstone</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -364,7 +367,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 20</h2>
+      <h2>Architecture at step 21</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -1332,6 +1335,40 @@
       </div>
     </article>
     <!-- STEP:20 END -->
+
+    <!-- STEP:21 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">21</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Stockroom Inventory <span class="sub">the capstone product</span></h3>
+        <p class="live">learn-mcp-step-21.proximalinkpk.workers.dev/mcp</p>
+        <p>A second product, not the sales server: products, stock movements, suppliers and purchase orders in a new Neon database, with staff and manager roles, four intent-driven widgets, typed confirmations, an injection test, and exactly two extras, a weekly-reorder skill and a purchase-order draft in a Durable Object.</p>
+        <div class="facts">
+          <span class="fact">52 tests</span>
+          <span class="fact">19 tools</span>
+          <span class="fact">4 widgets</span>
+          <span class="fact">2 extras</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> 19 tools, 4 widgets with the MCP Apps MIME type</li>
+            <li><b>Live</b> 12 products, stock 21 on hand, 5 below reorder point</li>
+            <li><b>Live</b> PO created, read back, received, stock moved 21 to 24</li>
+            <li><b>Live</b> another company refused the order id</li>
+            <li><b>Live</b> adjust_stock asked for confirmation, then wrote 24 to 22</li>
+            <li><b>Live</b> skills listed, playbook read, 15 intents mapped</li>
+            <li class="warn"><b>Not verified</b> no client screenshot or defence video; auth reuses the shared D1 because the account hit its database limit</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:21 END -->
+
 
 
 

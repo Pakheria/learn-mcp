@@ -48,6 +48,7 @@ Checked on 27 November 2026.
 | 18 deploy | done | yes | no | no | required, missing | no |
 | 19 dashboard | done | yes | no | no | n/a | no |
 | 20 billing | done | yes | no | no | n/a | no |
+| 21 capstone | done | yes | no | no | required, missing | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
@@ -239,7 +240,7 @@ Do not tag a step before its screenshots are committed. Do not submit a step who
 
 ## Build scope
 
-Build continues at step 20. The capstone is not built.
+Build complete at 21. Every step is deployed and verified over MCP. Client screenshots, defence videos and tags remain.
 
 ## Deadline
 
