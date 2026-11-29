@@ -117,3 +117,7 @@ Infrastructure created for this step: KV namespace `learn-mcp-step-17-settings` 
 - **CI was not run.** The workflow file is in the step folder and has to be copied to the repository root's `.github/workflows/` to run on GitHub; its Node version (24) and secret names were not exercised.
 - **The cross-tenant suite was not run as a separate CI step here**; it passed as part of the full local suite.
 - The step-16 flake noted above appeared once and did not reproduce in two later full runs.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 17 and `list_orders` returned real orders with the orders table. Screenshot in `chatgpt.png`.

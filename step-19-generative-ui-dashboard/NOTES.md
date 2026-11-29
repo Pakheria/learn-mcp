@@ -231,3 +231,7 @@ intent map was run through the first (see above). `npm run evals` needs
 - Cost and latency: every screen is a tool call plus a model decision. A fixed
   dashboard is one page load. Generative UI is worth it when the question varies,
   not when the user does the same thing daily.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 19 and `get_sales_kpis` rendered the KPI widget: revenue 4,098.87, 42 orders, average 97.59, December down 27.79%. Screenshot in `chatgpt.png`.

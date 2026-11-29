@@ -150,3 +150,7 @@ Stripe dashboard steps:
 
 No client screenshots are claimed. The directory submission in
 `DISTRIBUTION.md` is a draft and has not been submitted.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 20 and `get_my_plan` returned the Free plan with 20,000 calls, 4.5% used, and the honest Stripe-not-configured limit. Screenshot in `chatgpt.png`.

@@ -285,3 +285,7 @@ npm run d1:migrate:staging
 ## Staging data isolation
 
 The staging Neon binding points at the test Neon databases, because a Neon branch needs the Neon CLI login this account does not have. To keep staging out of the suite's data, staging uses its own schema, `step_18_staging`, in both test databases, created with `STEP_SCHEMA=step_18_staging node db/migrate.mjs --env DATABASE_URL_TEST` and `--env ENTERPRISE_DATABASE_URL_TEST`. `db/migrate.mjs` accepts the `_staging` suffix for exactly this case. Staging can never read or write the production schema `step_18`.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 18 and `list_orders` returned real orders with the orders table. Screenshot in `chatgpt.png`.

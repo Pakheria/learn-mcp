@@ -44,10 +44,10 @@ Checked on 27 November 2026.
 | 14 tasks | done | yes | yes (29 Nov, ChatGPT Free) | n/a | no |
 | 15 events | done | yes | no | no | required, missing | no |
 | 16 security | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
-| 17 testing | done | yes | no | no | n/a | no |
-| 18 deploy | done | yes | no | no | required, missing | no |
-| 19 dashboard | done | yes | no | no | n/a | no |
-| 20 billing | done | yes | no | no | n/a | no |
+| 17 testing | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
+| 18 deploy | done | yes | no | yes (30 Nov, ChatGPT Free) | required, missing | no |
+| 19 dashboard | done | yes | no | yes (30 Nov, ChatGPT Free, KPI widget) | n/a | no |
+| 20 billing | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
 | 21 capstone | done | yes | no | yes (29 Nov, ChatGPT Free, widget rendered) | required, missing | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
