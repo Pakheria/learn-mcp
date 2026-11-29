@@ -261,19 +261,19 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 66.7%;">
+      <div class="progress" style="--p: 71.4%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>14 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>15 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
-            <span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 14 are live</strong>
-          Steps 15 to 21 are not built.
+          <strong>Steps 01 to 15 are live</strong>
+          Steps 16 to 21 are not built.
         </div>
       </div>
     </div>
@@ -290,17 +290,17 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">14</div>
+        <div class="v">15</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">666</div>
+        <div class="v num">760</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">14</div>
+        <div class="v">15</div>
         <div class="s">latest step built</div>
       </div>
       <div>
@@ -339,6 +339,7 @@
         <tr><td>12 Queues</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>13 Workflows</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>14 Tasks</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>15 Events</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -348,7 +349,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 14</h2>
+      <h2>Architecture at step 15</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -1109,6 +1110,40 @@
       </div>
     </article>
     <!-- STEP:14 END -->
+
+    <!-- STEP:15 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">15</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Events <span class="sub">poll and webhook delivery over a queue</span></h3>
+        <p class="live">learn-mcp-step-15.proximalinkpk.workers.dev/mcp</p>
+        <p>Two business events, <code>order.created</code> and <code>sales.threshold_reached</code>, are written to a tenant-scoped log and offered through <code>events/list</code>, <code>events/poll</code> and signed webhooks. A Queue fans out the webhook calls so a slow endpoint never blocks an order.</p>
+        <div class="facts">
+          <span class="fact">94 tests</span>
+          <span class="fact">2 event types</span>
+          <span class="fact">signed webhooks</span>
+          <span class="fact">19 tables</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> discover advertised tasks, events and skills</li>
+            <li><b>Live</b> events/list returned both types with poll and webhook</li>
+            <li><b>Live</b> a created order appeared on the next poll and not again</li>
+            <li><b>Live</b> the threshold event fired once for the month and not on the next order</li>
+            <li><b>Live</b> a second company polled from cursor 0 and saw nothing</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li class="warn"><b>Not verified</b> no client screenshot; webhook delivery not exercised against a live endpoint</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:15 END -->
+
 
 
 

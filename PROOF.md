@@ -42,6 +42,7 @@ Checked on 27 November 2026.
 | 12 queues | done | yes | no | blocked by plan | n/a | no |
 | 13 workflows | done | yes | no | blocked by plan | n/a | no |
 | 14 tasks | done | yes | yes (29 Nov, ChatGPT Free) | n/a | no |
+| 15 events | done | yes | no | no | required, missing | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
@@ -233,7 +234,7 @@ Do not tag a step before its screenshots are committed. Do not submit a step who
 
 ## Build scope
 
-Build continues at step 14. Steps 15 to 21 are not built. The capstone, billing and Events remain out of scope until reached.
+Build continues at step 15. Steps 16 to 21 are not built. The capstone and billing remain out of scope until reached.
 
 ## Deadline
 
