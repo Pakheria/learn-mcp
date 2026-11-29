@@ -261,23 +261,25 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 81%;">
+      <div class="progress" style="--p: 85.7%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>17 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>18 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
             
             
             
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span>
+          
           
           
           
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 17 are live</strong>
-          Steps 18 to 21 are not built.
+          <strong>Steps 01 to 18 are live</strong>
+          Steps 19 to 21 are not built.
         </div>
       </div>
     </div>
@@ -294,17 +296,17 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">17</div>
+        <div class="v">18</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">981</div>
+        <div class="v num">1094</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">17</div>
+        <div class="v">18</div>
         <div class="s">latest step built</div>
       </div>
       <div>
@@ -346,6 +348,7 @@
         <tr><td>15 Events</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>16 Security</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>17 Observability</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>18 Deploy</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -355,7 +358,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 17</h2>
+      <h2>Architecture at step 18</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -1226,6 +1229,40 @@
       </div>
     </article>
     <!-- STEP:17 END -->
+
+    <!-- STEP:18 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">18</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Production deploy <span class="sub">staging, CI gates, rollback and a client test plan</span></h3>
+        <p class="live">learn-mcp-step-18.proximalinkpk.workers.dev/mcp</p>
+        <p>A staging environment with its own D1, KV, queues, Workflow, secrets and schema, a CI pipeline that tests before any deploy and gates production on the step 17 eval set, a release checklist with a rollback, and a per-client test plan for all 27 tools and 4 widgets. The staging schema is <code>step_18_staging</code>, separate from the suite's <code>step_18</code>.</p>
+        <div class="facts">
+          <span class="fact">113 tests</span>
+          <span class="fact">2 environments</span>
+          <span class="fact">27 tools mapped</span>
+          <span class="fact">rollback runbook</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> production listed 27 tools; eval set had no gaps</li>
+            <li><b>Live</b> real calls returned rows and their widget URIs</li>
+            <li><b>Live</b> audit lines with trace ids captured from wrangler tail</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li><b>Config</b> staging deploy dry-run resolved every binding</li>
+            <li><b>DB</b> step_18_staging has 19 tables in both staging databases</li>
+            <li class="warn"><b>Not verified</b> no client screenshots or defence video; staging not deployed; CI not executed</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:18 END -->
+
 
 
 

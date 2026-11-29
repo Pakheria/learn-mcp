@@ -1,0 +1,184 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-18",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  // Workers Logs stores the audit line, and traces carry the custom spans
+  // around tools, database transactions, queue sends and workflows.
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-18.proximalinkpk.workers.dev",
+    "STEP_SCHEMA": "step_18",
+    "EMBEDDER": "ai"
+  },
+  // The widget build writes one self-contained .html file per widget. Wrangler
+  // imports them as text at bundle time, so the Worker serves the built HTML
+  // from its own deployment and never from a dev server.
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["src/widgets/*.html"],
+      "fallthrough": true
+    },
+    {
+      // The shared skill's SKILL.md ships inside the Worker as text, next to
+      // the tools it describes, so the deployed skill is the reviewed one.
+      "type": "Text",
+      "globs": ["**/*.md"],
+      "fallthrough": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-shared-auth",
+      "database_id": "c1ebe221-d5e6-45da-8e7f-5fd4d1d4bd97",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache for this step. Every key starts with
+      // org:<orgId>:, and the namespace is this step's own, so no cached row
+      // from another step's schema (or another company) can be read here.
+      "binding": "SETTINGS_KV",
+      "id": "28f2d2d850da4d81b82f800a9a36d316"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "02263e7f3559462e8679fdc5ae1063fc"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "8de5c566977d45fa83195001c8a66751"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "ORDER_IMPORTS", "queue": "order-imports" },
+      { "binding": "EVENT_DELIVERY", "queue": "sales-events-18" }
+    ],
+    "consumers": [
+      {
+        // Webhook fan-out for the Events extension. Delivery is at least once,
+        // so each event carries a stable id and the endpoint dedupes on it.
+        // This step has its own queue, so step 15's consumer never races it.
+        "queue": "sales-events-18",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "sales-events-18-dlq"
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "binding": "SALES_REPORT",
+      "name": "generate-sales-report-18",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  // Staging is a second Worker on the same account with its own auth D1, KV
+  // namespace, queues, Workflow and Hyperdrive configs, pointed at the separate
+  // Neon test databases. Wrangler does not inherit these bindings into an
+  // environment, so the block repeats them on purpose. Production is the
+  // top-level Worker above, which is what `npm run deploy` targets; staging is
+  // only reachable with `npm run deploy:staging`.
+  "env": {
+    "staging": {
+      "name": "learn-mcp-step-18-staging",
+      "vars": {
+        "BETTER_AUTH_URL": "https://learn-mcp-step-18-staging.proximalinkpk.workers.dev",
+        // Own schema in the staging databases: the test suite owns step_18
+        // there, so sharing it would let a staging write land in test data.
+        "STEP_SCHEMA": "step_18_staging",
+        "EMBEDDER": "ai"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "learn-mcp-step-18-staging-auth",
+          "database_id": "eb6a6d37-6d5d-4b61-891d-c225b7de8c91",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "SETTINGS_KV",
+          "id": "b6191ed946024ea89bd9efb4a849b15a"
+        }
+      ],
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "4bcfddadb48d4c5e8c87ccede7c4e43a"
+        },
+        {
+          "binding": "HYPERDRIVE_ENTERPRISE",
+          "id": "69138fa19def4be8bd55bfd3719ab4c8"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "USER_STATE",
+            "class_name": "UserState"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": ["UserState"]
+        }
+      ],
+      "queues": {
+        "producers": [
+          { "binding": "ORDER_IMPORTS", "queue": "order-imports" },
+          { "binding": "EVENT_DELIVERY", "queue": "sales-events-18-staging" }
+        ],
+        "consumers": [
+          {
+            "queue": "sales-events-18-staging",
+            "max_batch_size": 10,
+            "max_batch_timeout": 5,
+            "max_retries": 3,
+            "dead_letter_queue": "sales-events-18-staging-dlq"
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "binding": "SALES_REPORT",
+          "name": "generate-sales-report-18-staging",
+          "class_name": "GenerateSalesReportWorkflow"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      }
+    }
+  }
+}

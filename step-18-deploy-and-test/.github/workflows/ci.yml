@@ -1,0 +1,137 @@
+# CI/CD for step 18: tests on every push, staging on main, production behind
+# a manual approval and the eval gate.
+#
+# This file lives inside the step folder, because a learner's fork keeps each
+# step self-contained. GitHub only reads workflows from `.github/workflows` at
+# the repository root, so copy this file there (once) to have it run, and keep
+# the copy here as the step's record of what CI does. The test databases are
+# the separate Neon branches; the suite never touches production rows.
+#
+# One-time setup in the fork:
+#   - Repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
+#     BETTER_AUTH_SECRET, CONFIRMATION_SECRET, the four TEST database URLs,
+#     ANTHROPIC_API_KEY and STAGING_MCP_TOKEN (an OAuth access token for the
+#     staging Worker, printed by .scratch/setup18.mjs against staging).
+#   - Environments: `staging` (no reviewers) and `production` (add yourself as
+#     a required reviewer, which is the manual approval gate).
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+
+      - run: npm ci
+
+      # vitest.config.ts reads these from .dev.vars, the same file `wrangler dev`
+      # uses. The values come from repository secrets, never from the repo.
+      - name: Write .dev.vars for the test run
+        run: |
+          cat > .dev.vars <<EOF
+          BETTER_AUTH_SECRET=${{ secrets.BETTER_AUTH_SECRET }}
+          BETTER_AUTH_URL=https://learn-mcp-step-18.proximalinkpk.workers.dev
+          STEP_SCHEMA=step_18
+          CONFIRMATION_SECRET=${{ secrets.CONFIRMATION_SECRET }}
+          DATABASE_URL=${{ secrets.DATABASE_URL_TEST }}
+          DATABASE_URL_TEST=${{ secrets.DATABASE_URL_TEST }}
+          DATABASE_URL_TEST_CONNECTOR=${{ secrets.DATABASE_URL_TEST_CONNECTOR }}
+          ENTERPRISE_DATABASE_URL=${{ secrets.ENTERPRISE_DATABASE_URL_TEST }}
+          ENTERPRISE_DATABASE_URL_TEST=${{ secrets.ENTERPRISE_DATABASE_URL_TEST }}
+          ENTERPRISE_DATABASE_URL_TEST_CONNECTOR=${{ secrets.ENTERPRISE_DATABASE_URL_TEST_CONNECTOR }}
+          EOF
+
+      - run: npm run build:widgets
+
+      - run: npm run typecheck
+
+      # The cross-tenant suite runs on its own first, so a leak is never hidden
+      # behind a slower full run and shows as its own red step.
+      - name: Tenant isolation
+        run: npx vitest run test/isolation.test.ts
+
+      - name: All tests in the Workers runtime
+        run: npx vitest run
+
+  deploy-staging:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run deploy:staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-production:
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The reviewer configured on this environment is the manual approval.
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+
+      - run: npm ci
+
+      # Gate: the same eval set that runs by hand, against staging. It exits
+      # non-zero on any changed tool choice, so a prompt regression blocks the
+      # release instead of reaching customers.
+      - name: Eval gate against staging
+        run: npm run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MCP_TOKEN: ${{ secrets.STAGING_MCP_TOKEN }}
+          MCP_URL: https://learn-mcp-step-18-staging.proximalinkpk.workers.dev/mcp
+
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

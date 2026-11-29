@@ -1,0 +1,7 @@
+# Built widget bundles: `npm run build:widgets` regenerates them before dev,
+# test and deploy, so they are output, not source.
+src/widgets/*.html
+
+# Local live-check scripts and logs. They hold no secrets, but they are
+# throwaway run output, not step code.
+.scratch/
