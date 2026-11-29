@@ -46,6 +46,7 @@ Checked on 27 November 2026.
 | 16 security | done | yes | no | no | n/a | no |
 | 17 testing | done | yes | no | no | n/a | no |
 | 18 deploy | done | yes | no | no | required, missing | no |
+| 19 dashboard | done | yes | no | no | n/a | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
@@ -237,7 +238,7 @@ Do not tag a step before its screenshots are committed. Do not submit a step who
 
 ## Build scope
 
-Build continues at step 18. Steps 19 to 21 are not built. Billing and the capstone remain out of scope until reached.
+Build continues at step 19. Steps 20 and 21 are not built: billing and the capstone.
 
 ## Deadline
 

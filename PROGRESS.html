@@ -261,16 +261,18 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 85.7%;">
+      <div class="progress" style="--p: 90.5%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>18 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>19 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
             
             
             
             
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span>
+          
           
           
           
@@ -278,8 +280,8 @@
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 18 are live</strong>
-          Steps 19 to 21 are not built.
+          <strong>Steps 01 to 19 are live</strong>
+          Steps 20 and 21 are not built.
         </div>
       </div>
     </div>
@@ -296,17 +298,17 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">18</div>
+        <div class="v">19</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">1094</div>
+        <div class="v num">1215</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">18</div>
+        <div class="v">19</div>
         <div class="s">latest step built</div>
       </div>
       <div>
@@ -349,6 +351,7 @@
         <tr><td>16 Security</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>17 Observability</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>18 Deploy</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>19 Dashboard</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -358,7 +361,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 18</h2>
+      <h2>Architecture at step 19</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -1262,6 +1265,39 @@
       </div>
     </article>
     <!-- STEP:18 END -->
+
+    <!-- STEP:19 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">19</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Intent dashboard <span class="sub">KPI cards and record tables chosen at run time</span></h3>
+        <p class="live">learn-mcp-step-19.proximalinkpk.workers.dev/mcp</p>
+        <p>A sales dashboard where the model picks the view: <code>get_sales_kpis</code> returns KPI cards with a comparison period, and status and event tools return a records payload that renders as a table. Six self-contained widgets, all driven by one typed view payload.</p>
+        <div class="facts">
+          <span class="fact">121 tests</span>
+          <span class="fact">6 widgets</span>
+          <span class="fact">20 intents mapped</span>
+          <span class="fact">KPIs live</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> 6 widgets served with the MCP Apps MIME type, self-contained</li>
+            <li><b>Live</b> 28 tools; the 20 intent map resolved 20/20</li>
+            <li><b>Live</b> KPIs returned revenue 4098.87, 42 orders, 874 units, top product named</li>
+            <li><b>Live</b> records payloads returned real rows for draft, import and event views</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li class="warn"><b>Not verified</b> widget rendering in a client, and the model-side intent eval (no API key)</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:19 END -->
+
 
 
 
