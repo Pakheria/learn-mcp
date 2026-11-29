@@ -37,6 +37,7 @@ The deployed Worker needs the 2026-07-28 revision on the wire: requests must sen
 - A second task was cancelled while it waited: `tasks/cancel` acked and `tasks/get` returned `cancelled`.
 - A client without the extension got the step 13 result: `resultType: "complete"` and a `reportId`.
 - Unauthenticated `/mcp` returned 401.
+- ChatGPT (Free plan) connected as a custom MCP server after signing in through this server's OAuth pages. `list_my_companies` returned the seeded company with its id and the admin role. Screenshot in `chatgpt.png`.
 - `npm run typecheck` clean; `npm test` 88/88 in 10 files.
 
 ## Commands
@@ -54,6 +55,6 @@ VERIFY_EMAIL=<email> node .scratch/verify14.mjs
 
 ## Unverified
 
-- Claude screenshot. Tasks is a beta extension and its client support is still rolling out; the extension was proven over MCP with a real OAuth token, not inside a client UI. The step 13 tools remain usable in every client.
-- ChatGPT screenshot, same reason.
+- Tasks itself inside a client UI. ChatGPT exposed the plain tools; the task handle path was proven over MCP with a real OAuth token. The step 13 tools remain the client-facing fallback.
+- Claude screenshot. The server was proven in ChatGPT, not yet in Claude for this step.
 - The removed-user case is covered by `test/tasks.test.ts` against the real database, not by a live probe.

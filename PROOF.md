@@ -17,11 +17,9 @@ A step passes at 7. No screenshots caps it at 6. That is a fail even if the code
 
 ## Client availability
 
-Only Claude has a paid plan with custom connectors. ChatGPT custom connectors need a paid ChatGPT plan, so `chatgpt.png` cannot be produced today.
+This changed on 29 November 2026. The free ChatGPT plan accepted the custom MCP connector: the OAuth flow completed and `list_my_companies` returned the seeded company. Step 14 has `chatgpt.png` as the first proof.
 
-Consequence: a step caps at 8 of 10. It still passes at 7 only if build, security, notes and code are full marks. Record the limitation in that step's `NOTES.md`. Do not fabricate the screenshot and do not claim ChatGPT verification.
-
-When a paid ChatGPT plan exists, capture the missing screenshots and update the notes. Until then, the honest score is 8.
+Steps 01 to 13 were recorded before that, so their rows still say "blocked by plan". They can now be recaptured with the same connector procedure, one server at a time.
 
 ## Current status
 
@@ -43,7 +41,7 @@ Checked on 27 November 2026.
 | 11 durable objects | done | yes | no | blocked by plan | n/a | no |
 | 12 queues | done | yes | no | blocked by plan | n/a | no |
 | 13 workflows | done | yes | no | blocked by plan | n/a | no |
-| 14 tasks | done | yes | no | blocked by plan | n/a | no |
+| 14 tasks | done | yes | yes (29 Nov, ChatGPT Free) | n/a | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
