@@ -48,7 +48,7 @@ Checked on 27 November 2026.
 | 18 deploy | done | yes | no | no | required, missing | no |
 | 19 dashboard | done | yes | no | no | n/a | no |
 | 20 billing | done | yes | no | no | n/a | no |
-| 21 capstone | done | yes | no | no | required, missing | no |
+| 21 capstone | done | yes | no | yes (29 Nov, ChatGPT Free, widget rendered) | required, missing | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
