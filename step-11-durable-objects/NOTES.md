@@ -18,3 +18,7 @@ Every object is named with `tenantObjectName(ctx)` = `org:<orgId>:user:<userId>`
 ## Unverified
 - Claude and ChatGPT screenshots (`claude.png`, `chatgpt.png`) showing a draft built over several messages, submitted, and the rate-limit error.
 - Alarm expiry of a 24-hour-stale draft (not waited out).
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 11 and rendered the orders table from `list_orders` with real rows. Screenshot in `chatgpt.png`.

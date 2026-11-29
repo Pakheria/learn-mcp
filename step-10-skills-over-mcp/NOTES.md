@@ -103,3 +103,7 @@ per-company settings cache. No new D1, Hyperdrive or Neon database.
   the protocol side is tested, the client UI is not.
 - No `claude.png`/`chatgpt.png` exist yet, and this folder is not tagged
   `step-10-done`; the work is uncommitted by design.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 10 and rendered the orders table from `list_orders` with real rows. Screenshot in `chatgpt.png`.
