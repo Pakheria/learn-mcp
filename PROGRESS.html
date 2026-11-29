@@ -261,19 +261,21 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 71.4%;">
+      <div class="progress" style="--p: 76.2%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>15 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>16 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
             
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          
           
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 15 are live</strong>
-          Steps 16 to 21 are not built.
+          <strong>Steps 01 to 16 are live</strong>
+          Steps 17 to 21 are not built.
         </div>
       </div>
     </div>
@@ -290,17 +292,17 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">15</div>
+        <div class="v">16</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">760</div>
+        <div class="v num">868</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">15</div>
+        <div class="v">16</div>
         <div class="s">latest step built</div>
       </div>
       <div>
@@ -340,6 +342,7 @@
         <tr><td>13 Workflows</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>14 Tasks</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>15 Events</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>16 Security</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -349,7 +352,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 15</h2>
+      <h2>Architecture at step 16</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -552,6 +555,18 @@
         <p><b>Why it mattered.</b> The model sees two conventions from the same server and can pick the wrong field, especially when it reads an order and then passes its id to another tool.</p>
         <p><b>What we did.</b> Not changed yet. The SQL aliases, handler text and a dozen test assertions all depend on the current shape. Unifying it is a small, isolated change that should be done once, not mid-verification.</p>
         <div class="review-meta">src/orders.ts · src/index.ts · tests · open decision</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 16</span>
+          <h3>A sealed confirmation can be replayed within five minutes</h3>
+          <span class="pill idle">documented</span>
+        </div>
+        <p><b>What is left.</b> The HMAC token binds company, user, tool, arguments and a five minute expiry, but it is not single use. A second identical call inside the window runs again without a new prompt.</p>
+        <p><b>Why it matters.</b> For <code>clear_draft</code> the second run is a no-op, but <code>remove_member</code> and <code>add_policy_document</code> would repeat an irreversible act.</p>
+        <p><b>Decision.</b> Documented as a known limit rather than adding a replay table now. A Durable Object counter keyed by token hash is the fix when it matters.</p>
+        <div class="review-meta">src/security.ts · HMAC seal/open · SECURITY.md known limits</div>
       </article>
 
       <article class="review-item">
@@ -1143,6 +1158,41 @@
       </div>
     </article>
     <!-- STEP:15 END -->
+
+    <!-- STEP:16 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">16</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Security hardening <span class="sub">least privilege, typed confirmations, untrusted markers</span></h3>
+        <p class="live">learn-mcp-step-16.proximalinkpk.workers.dev/mcp</p>
+        <p>A request gate runs before any handler: it maps every tool to read, write or admin, pauses destructive calls for a typed confirmation sealed with HMAC, and rate limits writes. Policy and product text comes back inside <code>&lt;untrusted-data&gt;</code> markers, and every call writes an audit line. The threat model and its proving tests are in <code>SECURITY.md</code>.</p>
+        <div class="facts">
+          <span class="fact">108 tests</span>
+          <span class="fact">3 typed confirmations</span>
+          <span class="fact">HMAC requestState</span>
+          <span class="fact">audit per call</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> elicitation returned input_required with sealed state</li>
+            <li><b>Live</b> a wrong confirmation word cancelled the call</li>
+            <li><b>Live</b> another company replaying the state got a refusal</li>
+            <li><b>Live</b> the confirmed clear_draft ran only after the typed word</li>
+            <li><b>Live</b> the two-call fallback token worked for the same arguments</li>
+            <li><b>Live</b> injected instructions came back inside untrusted markers and created no order</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li class="warn"><b>Not verified</b> no client screenshot; audit log not read back from Workers Logs</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:16 END -->
+
 
 
 
