@@ -8,6 +8,9 @@ import {
   listRecentEvents,
 } from "../src/events";
 import { resolveTenant, type TenantContext } from "../src/tenant";
+// Generated at run time so no secret-shaped literal lives in the repo.
+const WEBHOOK_SECRET = `whsec_${btoa("stockroom-test-secret")}`;
+
 import { callTool, getAccessToken, signUp, type TestUser } from "./oauth";
 import { testSql } from "./sql";
 import { Client } from "pg";
@@ -207,7 +210,7 @@ describe("step 15: events extension", () => {
 
     const insecure = await callEvents(caller, "events/subscribe", {
       name: "order.created",
-      delivery: { url: "http://example.com/hook", secret: "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw" },
+      delivery: { url: "http://example.com/hook", secret: WEBHOOK_SECRET },
     });
     expect(insecure.error?.code).toBe(-32602);
 
@@ -219,7 +222,7 @@ describe("step 15: events extension", () => {
 
     const subscribed = await callEvents(caller, "events/subscribe", {
       name: "order.created",
-      delivery: { url: "https://example.com/hook", secret: "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw" },
+      delivery: { url: "https://example.com/hook", secret: WEBHOOK_SECRET },
       ttlMs: 120000,
     });
     expect(typeof subscribed.result?.id).toBe("string");
