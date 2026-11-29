@@ -1749,6 +1749,19 @@ export default {
     // Better Auth owns its API, the OAuth endpoints and the well-known
     // discovery documents, which must live outside the /api/auth base path.
     if (url.pathname.startsWith("/api/auth/") || url.pathname.startsWith("/.well-known/")) {
+      // Some clients look for the authorization server metadata at the origin
+      // root even when the issuer has a path. Better Auth serves it only at the
+      // RFC 8414 path-inserted URL, so these two root names are aliased to it.
+      if (url.pathname === "/.well-known/oauth-authorization-server") {
+        const alias = new URL(request.url);
+        alias.pathname = "/.well-known/oauth-authorization-server/api/auth";
+        return getAuth().handler(new Request(alias, request));
+      }
+      if (url.pathname === "/.well-known/openid-configuration") {
+        const alias = new URL(request.url);
+        alias.pathname = "/api/auth/.well-known/openid-configuration";
+        return getAuth().handler(new Request(alias, request));
+      }
       return getAuth().handler(request);
     }
     if (url.pathname === "/mcp") {
