@@ -145,3 +145,7 @@ npm run typecheck
 npm test                    # test embedder, asserts 10/10 and 2/2
 npm run eval:retrieval      # real bge-m3, prints measured numbers
 ```
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 08 and `search_sales_policy` returned a cited passage at relevance 0.4372 and abstained below the threshold, naming the injected document instead of inventing a return policy. Screenshot in `chatgpt.png`.

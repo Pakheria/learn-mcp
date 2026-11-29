@@ -35,7 +35,7 @@ Checked on 27 November 2026.
 | 05 neon | done | yes | no | no | n/a | no |
 | 06 production | done | yes | no | no | n/a | no |
 | 07 multi-tenancy | done | yes | no | blocked by plan | n/a | no |
-| 08 semantic search | done | yes | no | blocked by plan | required, missing | no |
+| 08 semantic search | done | yes | no | yes (30 Nov, ChatGPT Free, abstained on an injected doc) | required, missing | no |
 | 09 generative UI | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
 | 10 skills over MCP | done | yes | no | blocked by plan | required, missing | no |
 | 11 durable objects | done | yes | no | blocked by plan | n/a | no |
