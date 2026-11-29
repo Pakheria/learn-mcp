@@ -261,21 +261,23 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 76.2%;">
+      <div class="progress" style="--p: 81%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>16 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>17 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
             
             
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span>
+          
           
           
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 16 are live</strong>
-          Steps 17 to 21 are not built.
+          <strong>Steps 01 to 17 are live</strong>
+          Steps 18 to 21 are not built.
         </div>
       </div>
     </div>
@@ -292,17 +294,17 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">16</div>
+        <div class="v">17</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">868</div>
+        <div class="v num">981</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">16</div>
+        <div class="v">17</div>
         <div class="s">latest step built</div>
       </div>
       <div>
@@ -343,6 +345,7 @@
         <tr><td>14 Tasks</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill ok">yes</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>15 Events</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>16 Security</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>17 Observability</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -352,7 +355,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 16</h2>
+      <h2>Architecture at step 17</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -1192,6 +1195,38 @@
       </div>
     </article>
     <!-- STEP:16 END -->
+
+    <!-- STEP:17 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">17</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Tests and traces <span class="sub">runtime tests, an eval set and OpenTelemetry spans</span></h3>
+        <p class="live">learn-mcp-step-17.proximalinkpk.workers.dev/mcp</p>
+        <p>Tool calls, Postgres transactions, queue sends and workflow starts emit spans, and every audit line carries the trace id that ties it to them. A 30 prompt eval set names the tool and widget each request should reach, and a test checks the set against the live tool list.</p>
+        <div class="facts">
+          <span class="fact">113 tests</span>
+          <span class="fact">30 eval prompts</span>
+          <span class="fact">traceId in audit</span>
+          <span class="fact">traces enabled</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> tools listed 27; the eval set had no missing tools or widgets</li>
+            <li><b>Live</b> list_orders and get_sales_summary returned their widget URIs</li>
+            <li><b>Live</b> wrangler tail showed audit lines with trace ids and durations</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li class="warn"><b>Not verified</b> the trace view in the dashboard, the evals against the Claude API (no key), and client screenshots</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:17 END -->
+
 
 
 
