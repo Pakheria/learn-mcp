@@ -261,19 +261,19 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 61.9%;">
+      <div class="progress" style="--p: 66.7%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>13 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>14 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
             <span></span>
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 13 are live</strong>
-          Build complete at 13. Steps 14 to 21 are not built.
+          <strong>Steps 01 to 14 are live</strong>
+          Steps 15 to 21 are not built.
         </div>
       </div>
     </div>
@@ -290,18 +290,18 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">07</div>
+        <div class="v">14</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">578</div>
+        <div class="v num">666</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">13</div>
-        <div class="s">build stops here</div>
+        <div class="v">14</div>
+        <div class="s">latest step built</div>
       </div>
       <div>
         <div class="k">Deadline</div>
@@ -338,6 +338,7 @@
         <tr><td>11 Durable Objects</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>12 Queues</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>13 Workflows</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>14 Tasks</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -347,7 +348,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 13</h2>
+      <h2>Architecture at step 14</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -550,6 +551,18 @@
         <p><b>Why it mattered.</b> The model sees two conventions from the same server and can pick the wrong field, especially when it reads an order and then passes its id to another tool.</p>
         <p><b>What we did.</b> Not changed yet. The SQL aliases, handler text and a dozen test assertions all depend on the current shape. Unifying it is a small, isolated change that should be done once, not mid-verification.</p>
         <div class="review-meta">src/orders.ts · src/index.ts · tests · open decision</div>
+      </article>
+
+      <article class="review-item">
+        <div class="review-head">
+          <span class="review-step">STEP 14</span>
+          <h3>The SDK ships Tasks types but no Tasks runtime</h3>
+          <span class="pill idle">documented</span>
+        </div>
+        <p><b>What was wrong.</b> <code>@modelcontextprotocol/server</code> 2.4.0 exports the task schemas, but its own types mark <code>tasks/get</code> and friends as 2025-11-25 vocabulary with no runtime, and the 2026 codec deletes <code>execution.taskSupport</code> and <code>capabilities.tasks</code>.</p>
+        <p><b>Why it mattered.</b> Calling <code>server.registerTool</code> with a task flag cannot produce a task handle, so the step would silently behave like step 13.</p>
+        <p><b>What we did.</b> Implemented the extension's three methods in <code>src/tasks.ts</code> ahead of the SDK handler, advertised it with <code>registerCapabilities({ extensions })</code>, and kept the step 13 tools as the fallback. The wire also needs <code>MCP-Protocol-Version: 2026-07-28</code>, <code>Mcp-Method</code> and the per-request <code>_meta</code> envelope; without the header the server answers in the 2025 era and <code>server/discover</code> does not exist.</p>
+        <div class="review-meta">src/tasks.ts · src/index.ts · live probe of discover, get, update, cancel</div>
       </article>
 
       <article class="review-item">
@@ -1061,6 +1074,43 @@
     </article>
     <!-- STEP:13 END -->
 
+    <!-- STEP:14 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">14</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Task handles <span class="sub">the Tasks extension over the Workflow</span></h3>
+        <p class="live">learn-mcp-step-14.proximalinkpk.workers.dev/mcp</p>
+        <p>The report Workflow is now an MCP task. A client that declares the extension gets a task handle at once, polls <code>tasks/get</code>, answers the approval through <code>tasks/update</code>, and can stop the run with <code>tasks/cancel</code>. Clients without it keep the step 13 tools unchanged.</p>
+        <div class="facts">
+          <span class="fact">88 tests</span>
+          <span class="fact">3 task methods</span>
+          <span class="fact">input_required approval</span>
+          <span class="fact">17 tables</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> server/discover advertised io.modelcontextprotocol/tasks</li>
+            <li><b>Live</b> start_sales_report returned resultType task with a task id</li>
+            <li><b>Live</b> the task reached input_required with an approval elicitation (42 orders, revenue 4098.87)</li>
+            <li><b>Live</b> tasks/update accepted the answer; the task completed with the summary</li>
+            <li><b>Live</b> another company got not found from tasks/get and tasks/cancel</li>
+            <li><b>Live</b> tasks/cancel moved a waiting task to cancelled</li>
+            <li><b>Live</b> a client without the extension got the step 13 result with a reportId</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li><b>Test</b> a removed starter's waiting task is cancelled and the report refused</li>
+            <li class="warn"><b>Not verified</b> no Claude or ChatGPT screenshot; Tasks client support is still rolling out</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:14 END -->
+
+
 
 
 
@@ -1114,7 +1164,7 @@
   <div class="wrap foot-grid">
     <div class="next">
       <div class="k">Current build</div>
-      <p><strong>Build complete at step 13.</strong> Steps 14 to 21, including Tasks, Events, billing and the capstone, are not built in this fork.</p>
+      <p><strong>Build continues at step 14.</strong> Steps 15 to 21, including Events, billing and the capstone, are not built in this fork.</p>
     </div>
     <div class="stamp">
       <strong>Report rule</strong><br>

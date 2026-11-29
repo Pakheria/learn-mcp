@@ -43,6 +43,7 @@ Checked on 27 November 2026.
 | 11 durable objects | done | yes | no | blocked by plan | n/a | no |
 | 12 queues | done | yes | no | blocked by plan | n/a | no |
 | 13 workflows | done | yes | no | blocked by plan | n/a | no |
+| 14 tasks | done | yes | no | blocked by plan | n/a | no |
 
 Git facts: 0 tags, 82 uncommitted paths, last commit is the upstream bootcamp commit. None of this work is in the fork yet.
 
@@ -198,6 +199,14 @@ Start a 2025 sales report. Poll its status until it waits for approval, approve 
 
 The shots must show the waiting_approval state, the approval, and the published summary.
 
+### Step 14
+
+```text
+Start a 2025 sales report, show the task handle, wait for the approval request, approve it, then show the finished report. Then cancel a second task and show it stopped.
+```
+
+The shots must show the task handle, the input_required approval, and the completed report. If the client does not support Tasks yet, record the support status from the client matrix and show the step 13 tools working instead.
+
 ## Step 04 defence video outline
 
 Five minutes, your voice, screen recording. Do not read a script. Show these in order:
@@ -226,7 +235,7 @@ Do not tag a step before its screenshots are committed. Do not submit a step who
 
 ## Build scope
 
-Build stops after step 13. Steps 14 to 21 are not built. The capstone, billing, Tasks and Events remain out of scope. The capstone, billing, Queues, Workflows, Tasks and Events remain out of scope until reached.
+Build continues at step 14. Steps 15 to 21 are not built. The capstone, billing and Events remain out of scope until reached.
 
 ## Deadline
 
