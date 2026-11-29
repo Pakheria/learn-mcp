@@ -279,3 +279,7 @@ its stock value is slightly above the untouched seed value.
 - **One Worker, no staging.** A second copy of D1, KV, Hyperdrive and the DO
   class would collide with the live resources; staging is left to a second
   Cloudflare account.
+
+## Client proof
+
+Claude (Pro) connected as Stockroom 21, loaded the weekly-reorder-review skill and the company playbook, and rendered the stock table from `list_products`: 12 products with on-hand, reorder point, stock value and status. Screenshot in `claude.png`.
