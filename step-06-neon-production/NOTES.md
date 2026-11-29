@@ -174,3 +174,7 @@ Fix applied:
 4. `vitest.config.ts` retries a failed test once. A deterministic bug still fails on the retry.
 
 The final suite passed twice, 35/35, and Vitest reported no retries were used.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 06 and rendered the orders table from `list_orders` with real seeded rows. Screenshot in `chatgpt.png`.

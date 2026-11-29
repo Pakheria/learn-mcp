@@ -200,3 +200,7 @@ sales_by_city (isolation)         -> 6 rows, probe city absent
 
 The isolation probe lives under `org_isolation_probe`; it has one customer,
 product, order and line in the database, and neither tenant answer contains it.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 05 and rendered the orders table from `list_orders` with real seeded rows. Screenshot in `chatgpt.png`.
