@@ -39,8 +39,8 @@ Checked on 27 November 2026.
 | 09 generative UI | done | yes | no | blocked by plan | n/a | no |
 | 10 skills over MCP | done | yes | no | blocked by plan | required, missing | no |
 | 11 durable objects | done | yes | no | blocked by plan | n/a | no |
-| 12 queues | done | yes | no | blocked by plan | n/a | no |
-| 13 workflows | done | yes | no | blocked by plan | n/a | no |
+| 12 queues | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
+| 13 workflows | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
 | 14 tasks | done | yes | yes (29 Nov, ChatGPT Free) | n/a | no |
 | 15 events | done | yes | no | no | required, missing | no |
 | 16 security | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |

@@ -46,3 +46,7 @@ VERIFY_EMAIL=<email> node .scratch/verify13.mjs
 
 - Claude screenshot. The Workflow path was proven over MCP with a real OAuth token, not inside a client UI.
 - Step 13 is not a milestone, so it has no defence video requirement. Milestones remain 4, 8, 10, 15, 18 and 21.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 13 and rendered the orders table from `list_orders` with real rows. Screenshot in `chatgpt.png`.

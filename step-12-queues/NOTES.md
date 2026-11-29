@@ -14,3 +14,7 @@ Every message carries the tenant envelope `{ orgId, userId, requestId }`. The co
 
 - Claude/ChatGPT screenshots (`claude.png`, `chatgpt.png`) not captured.
 - Live queue verification succeeded for a processing import (2 rows failed due to missing customers in a fresh company; 1 row succeeded in a seeded company). Duplicate delivery was verified in the Workers runtime test suite, not against the live queue.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 12 and rendered the orders table from `list_orders` with real imported rows. Screenshot in `chatgpt.png`.

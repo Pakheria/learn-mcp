@@ -39,3 +39,7 @@ npm run deploy
 
 - No host session: the iframe sandbox, host theming and a real button click inside Claude were not exercised, because there is no captured client screenshot for this step.
 - 214 KiB gzipped per widget is above the bootcamp's guidance to keep widget payloads small. It works, but it is the known cost of bundling React into each resource.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 09 and rendered the orders table from `list_orders`: three real orders with customer, status and total. Screenshot in `chatgpt.png`.
