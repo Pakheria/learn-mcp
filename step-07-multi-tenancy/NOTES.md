@@ -121,3 +121,7 @@ Biome config in this step, so no linter was run.
   implemented yet; they belong to the Durable Objects and billing steps.
 - Hyperdrive query caching is disabled on both configs. If a future step
   enables it, the per-transaction company id is not part of the cache key.
+
+## Client proof
+
+ChatGPT (free) connected as Stockroom 07 and rendered the orders table for its own company only. Screenshot in `chatgpt.png`.
