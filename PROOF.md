@@ -43,7 +43,7 @@ Checked on 27 November 2026.
 | 13 workflows | done | yes | no | blocked by plan | n/a | no |
 | 14 tasks | done | yes | yes (29 Nov, ChatGPT Free) | n/a | no |
 | 15 events | done | yes | no | no | required, missing | no |
-| 16 security | done | yes | no | no | n/a | no |
+| 16 security | done | yes | no | yes (30 Nov, ChatGPT Free) | n/a | no |
 | 17 testing | done | yes | no | no | n/a | no |
 | 18 deploy | done | yes | no | no | required, missing | no |
 | 19 dashboard | done | yes | no | no | n/a | no |

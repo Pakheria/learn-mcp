@@ -111,7 +111,8 @@ Infrastructure created for this step: KV namespace `learn-mcp-step-16-settings` 
 
 ## Unverified
 
-- No manual pass in claude.ai, Claude Desktop or ChatGPT for this step, so no `claude.png` or `chatgpt.png` is committed. Every claim above is from the Worker over raw OAuth + MCP, not from a chat client.
+- ChatGPT (free) connected as `Stockroom 16` and `list_orders` returned the three real orders with the orders-table widget. Screenshot in `chatgpt.png`.
+- No manual pass in claude.ai or Claude Desktop, so no `claude.png` is committed. Every claim above is from the Worker over raw OAuth + MCP, not from a chat client.
 - The audit log goes to Workers Logs; reading it back from the live Worker was not exercised.
 - The live check covers the elicitation path, the two-call fallback, cross-company replay, the wrong word and injection. It does not cover an expired or tampered token live (covered by unit tests) or a demoted admin in a chat client.
 - Live least-privilege (member vs admin) was proved only in the automated suite: creating a second member in the live account needs the invitation acceptance flow, which this check does not run.
