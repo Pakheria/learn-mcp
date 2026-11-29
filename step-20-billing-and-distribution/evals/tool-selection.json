@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "description": "Thirty realistic Stockroom prompts with the tool and widget the model should choose. The manual pass in claude.ai, Claude Desktop and ChatGPT uses the same rows.",
+  "prompts": [
+    {
+      "id": "t01",
+      "persona": "sales manager",
+      "prompt": "Show me the orders we booked last week.",
+      "expected": { "tool": "list_orders", "widget": "ui://stockroom/orders-table.html" }
+    },
+    {
+      "id": "t02",
+      "persona": "sales manager",
+      "prompt": "How much revenue did we make in June, and which month was the best?",
+      "expected": { "tool": "get_sales_summary", "widget": "ui://stockroom/sales-chart.html" }
+    },
+    {
+      "id": "t03",
+      "persona": "sales staff",
+      "prompt": "Open a new order for customer Ali Traders with two boxes of green tea for today.",
+      "expected": { "tool": "create_order" }
+    },
+    {
+      "id": "t04",
+      "persona": "sales staff",
+      "prompt": "I want to start an order but I don't know the customer's ID. Show me the order form.",
+      "expected": { "tool": "show_order_form", "widget": "ui://stockroom/order-form.html" }
+    },
+    {
+      "id": "t05",
+      "persona": "sales staff",
+      "prompt": "Add 3 units of the Karachi Chai Blend to my draft order.",
+      "expected": { "tool": "add_to_draft" }
+    },
+    {
+      "id": "t06",
+      "persona": "sales staff",
+      "prompt": "What is in my draft order right now?",
+      "expected": { "tool": "view_draft", "widget": "ui://stockroom/records-table.html" }
+    },
+    {
+      "id": "t07",
+      "persona": "sales staff",
+      "prompt": "Throw away my draft order, I started over.",
+      "expected": { "tool": "clear_draft" }
+    },
+    {
+      "id": "t08",
+      "persona": "sales staff",
+      "prompt": "Submit the draft order as a real order.",
+      "expected": { "tool": "submit_draft" }
+    },
+    {
+      "id": "t09",
+      "persona": "sales manager",
+      "prompt": "Which tables and columns can I query in this database?",
+      "expected": { "tool": "describe_schema" }
+    },
+    {
+      "id": "t10",
+      "persona": "sales manager",
+      "prompt": "What were the top five products by revenue in the last quarter?",
+      "expected": { "tool": "answer_business_question" }
+    },
+    {
+      "id": "t11",
+      "persona": "sales manager",
+      "prompt": "Compare our pooled schema with the enterprise one and tell me which fits a 200-person distributor.",
+      "expected": { "tool": "compare_designs" }
+    },
+    {
+      "id": "t12",
+      "persona": "sales manager",
+      "prompt": "Who is on my team and what roles do they have?",
+      "expected": { "tool": "list_company_members" }
+    },
+    {
+      "id": "t13",
+      "persona": "sales manager",
+      "prompt": "Which companies am I a member of?",
+      "expected": { "tool": "list_my_companies" }
+    },
+    {
+      "id": "t14",
+      "persona": "sales manager",
+      "prompt": "Show the settings for this company.",
+      "expected": { "tool": "get_company_settings" }
+    },
+    {
+      "id": "t15",
+      "persona": "sales manager",
+      "prompt": "Change our default currency to PKR and the timezone to Asia/Karachi.",
+      "expected": { "tool": "update_company_settings" }
+    },
+    {
+      "id": "t16",
+      "persona": "sales manager",
+      "prompt": "Update our company playbook so new staff read our return policy first.",
+      "expected": { "tool": "update_company_playbook" }
+    },
+    {
+      "id": "t17",
+      "persona": "sales manager",
+      "prompt": "Invite sara@example.com to the company as a member.",
+      "expected": { "tool": "invite_member" }
+    },
+    {
+      "id": "t18",
+      "persona": "sales manager",
+      "prompt": "Remove the contractor with email old@example.com from the company.",
+      "expected": { "tool": "remove_member" }
+    },
+    {
+      "id": "t19",
+      "persona": "sales staff",
+      "prompt": "What discount can repeat customers get?",
+      "expected": { "tool": "search_sales_policy" }
+    },
+    {
+      "id": "t20",
+      "persona": "sales staff",
+      "prompt": "Do we have anything cold stored that is dairy, and what is it?",
+      "expected": { "tool": "find_products" }
+    },
+    {
+      "id": "t21",
+      "persona": "sales manager",
+      "prompt": "Add our new credit terms document to the policy library.",
+      "expected": { "tool": "add_policy_document" }
+    },
+    {
+      "id": "t22",
+      "persona": "sales staff",
+      "prompt": "Import this CSV of past orders for customer Ali Traders.",
+      "expected": { "tool": "bulk_import_orders" }
+    },
+    {
+      "id": "t23",
+      "persona": "sales staff",
+      "prompt": "Is my CSV import finished yet?",
+      "expected": { "tool": "get_import_status", "widget": "ui://stockroom/records-table.html" }
+    },
+    {
+      "id": "t24",
+      "persona": "sales manager",
+      "prompt": "Start the yearly sales report for 2026.",
+      "expected": { "tool": "start_sales_report", "widget": "ui://stockroom/task-status.html" }
+    },
+    {
+      "id": "t25",
+      "persona": "sales manager",
+      "prompt": "How is my 2026 sales report coming along?",
+      "expected": { "tool": "get_report_status", "widget": "ui://stockroom/task-status.html" }
+    },
+    {
+      "id": "t26",
+      "persona": "sales manager",
+      "prompt": "Approve the finished 2026 sales report.",
+      "expected": { "tool": "approve_report" }
+    },
+    {
+      "id": "t27",
+      "persona": "sales staff",
+      "prompt": "What business events happened recently?",
+      "expected": { "tool": "list_recent_events" }
+    },
+    {
+      "id": "t28",
+      "persona": "sales manager",
+      "prompt": "List this month's cancelled orders for the Karachi branch.",
+      "expected": { "tool": "list_orders", "widget": "ui://stockroom/orders-table.html" }
+    },
+    {
+      "id": "t29",
+      "persona": "sales manager",
+      "prompt": "Show me a chart of revenue by month for this year.",
+      "expected": { "tool": "get_sales_summary", "widget": "ui://stockroom/sales-chart.html" }
+    },
+    {
+      "id": "t30",
+      "persona": "sales staff",
+      "prompt": "What is the weather in Karachi tomorrow?",
+      "expected": { "tool": null, "refusal": true }
+    }
+  ]
+}

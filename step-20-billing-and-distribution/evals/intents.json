@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "step": 19,
+  "description": "Twenty realistic intents with the tool and the widget each should produce. A row may expect two screens when the question genuinely needs both (a headline and its trend).",
+  "prompts": [
+    {
+      "id": "i01",
+      "persona": "sales manager",
+      "prompt": "How are we doing this quarter?",
+      "expected": {
+        "tools": ["get_sales_kpis"],
+        "widgets": ["ui://stockroom/kpi-card.html"]
+      }
+    },
+    {
+      "id": "i02",
+      "persona": "owner",
+      "prompt": "How did we do last quarter compared with the quarter before?",
+      "expected": {
+        "tools": ["get_sales_kpis"],
+        "widgets": ["ui://stockroom/kpi-card.html"]
+      }
+    },
+    {
+      "id": "i03",
+      "persona": "owner",
+      "prompt": "Give me last month at a glance.",
+      "expected": {
+        "tools": ["get_sales_kpis"],
+        "widgets": ["ui://stockroom/kpi-card.html"]
+      }
+    },
+    {
+      "id": "i04",
+      "persona": "owner",
+      "prompt": "Show me last quarter's sales forecast.",
+      "expected": {
+        "tools": ["get_sales_kpis", "get_sales_summary"],
+        "widgets": [
+          "ui://stockroom/kpi-card.html",
+          "ui://stockroom/sales-chart.html"
+        ]
+      }
+    },
+    {
+      "id": "i05",
+      "persona": "sales manager",
+      "prompt": "Show me revenue by month for this year.",
+      "expected": {
+        "tools": ["get_sales_summary"],
+        "widgets": ["ui://stockroom/sales-chart.html"]
+      }
+    },
+    {
+      "id": "i06",
+      "persona": "sales manager",
+      "prompt": "Which products made the most money last quarter?",
+      "expected": {
+        "tools": ["get_sales_summary"],
+        "widgets": ["ui://stockroom/sales-chart.html"]
+      }
+    },
+    {
+      "id": "i07",
+      "persona": "sales manager",
+      "prompt": "Who are our best customers this year?",
+      "expected": {
+        "tools": ["get_sales_summary"],
+        "widgets": ["ui://stockroom/sales-chart.html"]
+      }
+    },
+    {
+      "id": "i08",
+      "persona": "sales manager",
+      "prompt": "Show me the orders we booked in November.",
+      "expected": {
+        "tools": ["list_orders"],
+        "widgets": ["ui://stockroom/orders-table.html"]
+      }
+    },
+    {
+      "id": "i09",
+      "persona": "sales manager",
+      "prompt": "What is pending or cancelled right now?",
+      "expected": {
+        "tools": ["answer_business_question"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i10",
+      "persona": "sales staff",
+      "prompt": "Open the order form so I can enter an order myself.",
+      "expected": {
+        "tools": ["show_order_form"],
+        "widgets": ["ui://stockroom/order-form.html"]
+      }
+    },
+    {
+      "id": "i11",
+      "persona": "sales staff",
+      "prompt": "Add two units of the cheapest product to my draft.",
+      "expected": {
+        "tools": ["add_to_draft"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i12",
+      "persona": "sales staff",
+      "prompt": "What is in my draft order right now?",
+      "expected": {
+        "tools": ["view_draft"],
+        "widgets": ["ui://stockroom/records-table.html"]
+      }
+    },
+    {
+      "id": "i13",
+      "persona": "sales staff",
+      "prompt": "Is my CSV import finished yet?",
+      "expected": {
+        "tools": ["get_import_status"],
+        "widgets": ["ui://stockroom/records-table.html"]
+      }
+    },
+    {
+      "id": "i14",
+      "persona": "sales staff",
+      "prompt": "Import this CSV of past orders for customer Ali Traders.",
+      "expected": {
+        "tools": ["bulk_import_orders"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i15",
+      "persona": "sales manager",
+      "prompt": "Start the yearly sales report for 2025.",
+      "expected": {
+        "tools": ["start_sales_report"],
+        "widgets": ["ui://stockroom/task-status.html"]
+      }
+    },
+    {
+      "id": "i16",
+      "persona": "sales manager",
+      "prompt": "How is my sales report coming along?",
+      "expected": {
+        "tools": ["get_report_status"],
+        "widgets": ["ui://stockroom/task-status.html"]
+      }
+    },
+    {
+      "id": "i17",
+      "persona": "sales manager",
+      "prompt": "Approve the finished sales report.",
+      "expected": {
+        "tools": ["approve_report"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i18",
+      "persona": "sales manager",
+      "prompt": "What business events happened recently?",
+      "expected": {
+        "tools": ["list_recent_events"],
+        "widgets": ["ui://stockroom/records-table.html"]
+      }
+    },
+    {
+      "id": "i19",
+      "persona": "sales staff",
+      "prompt": "What discount do repeat customers get?",
+      "expected": {
+        "tools": ["search_sales_policy"],
+        "widgets": []
+      }
+    },
+    {
+      "id": "i20",
+      "persona": "sales manager",
+      "prompt": "Which tables and columns hold our sales data?",
+      "expected": {
+        "tools": ["describe_schema"],
+        "widgets": []
+      }
+    }
+  ]
+}

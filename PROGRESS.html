@@ -261,9 +261,9 @@
         <strong>Last updated</strong> 28 November 2026<br>
         <strong>Author</strong> execution layer, reviewed by Faizan Haroon
       </div>
-      <div class="progress" style="--p: 90.5%;">
+      <div class="progress" style="--p: 95.2%;">
         <div class="meter">
-          <div class="meter-labels"><span>Steps deployed</span><b>19 / 21</b></div>
+          <div class="meter-labels"><span>Steps deployed</span><b>20 / 21</b></div>
           <div class="meter-bar"><i></i></div>
           <div class="meter-ticks">
             
@@ -271,7 +271,9 @@
             
             
             
-            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span>
+            
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+          
           
           
           
@@ -280,8 +282,8 @@
           </div>
         </div>
         <div class="progress-copy">
-          <strong>Steps 01 to 19 are live</strong>
-          Steps 20 and 21 are not built.
+          <strong>Steps 01 to 20 are live</strong>
+          The capstone is not built.
         </div>
       </div>
     </div>
@@ -298,17 +300,17 @@
     <div class="board">
       <div>
         <div class="k">Deployed</div>
-        <div class="v">19</div>
+        <div class="v">20</div>
         <div class="s">live on Cloudflare, not yet proven</div>
       </div>
       <div>
         <div class="k">Test cases</div>
-        <div class="v num">1215</div>
+        <div class="v num">1345</div>
         <div class="s">across all step suites, every step green</div>
       </div>
       <div>
         <div class="k">Scope</div>
-        <div class="v">19</div>
+        <div class="v">20</div>
         <div class="s">latest step built</div>
       </div>
       <div>
@@ -352,6 +354,7 @@
         <tr><td>17 Observability</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>18 Deploy</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill warn">required</span></td><td><span class="pill rust">no</span></td></tr>
         <tr><td>19 Dashboard</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">plan</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
+        <tr><td>20 Billing</td><td><span class="pill ok">done</span></td><td><span class="pill ok">yes</span></td><td><span class="pill rust">no</span></td><td><span class="pill warn">needs Stripe key</span></td><td><span class="pill idle">n/a</span></td><td><span class="pill rust">no</span></td></tr>
       </tbody>
     </table>
     <p class="dek" style="font-size: .86rem; margin-top: 12px;">
@@ -361,7 +364,7 @@
 
   <section>
     <div class="section-head">
-      <h2>Architecture at step 19</h2>
+      <h2>Architecture at step 20</h2>
       <span class="section-note">what actually runs</span>
     </div>
     <div class="arch">
@@ -1297,6 +1300,39 @@
       </div>
     </article>
     <!-- STEP:19 END -->
+
+    <!-- STEP:20 START -->
+    <article class="step">
+      <div class="step-rail">
+        <div class="step-no">20</div>
+        <div class="line"></div>
+        <span class="pill ok">live</span>
+      </div>
+      <div>
+        <h3>Plans and billing <span class="sub">per-company limits, Stripe checkout, signed webhooks</span></h3>
+        <p class="live">learn-mcp-step-20.proximalinkpk.workers.dev/mcp</p>
+        <p>Each company has a plan with server-enforced limits: reads, writes and large reports gated per plan, counted in the company's Durable Object. <code>get_my_plan</code> shows usage, <code>upgrade_plan</code> starts a Stripe Checkout when a key is configured, and a signed webhook applies the result. Without a key it returns a clear error naming the secret.</p>
+        <div class="facts">
+          <span class="fact">130 tests</span>
+          <span class="fact">3 plan tables</span>
+          <span class="fact">7th widget</span>
+          <span class="fact">Stripe key missing</span>
+        </div>
+        <details>
+          <summary>Verification receipts</summary>
+          <ul class="checks">
+            <li><b>Live</b> 7 widgets, 30 tools</li>
+            <li><b>Live</b> get_my_plan returned Free with 9/200 calls and reports false</li>
+            <li><b>Live</b> upgrade_plan returned a recoverable error naming STRIPE_SECRET_KEY</li>
+            <li><b>Live</b> plan-card resource served with the MCP Apps MIME type</li>
+            <li><b>Live</b> unauthenticated /mcp returned 401</li>
+            <li class="warn"><b>Not verified</b> a real Stripe checkout or webhook; no key exists here</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <!-- STEP:20 END -->
+
 
 
 

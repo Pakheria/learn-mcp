@@ -1,0 +1,106 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-20",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  // Workers Logs stores the audit line, and traces carry the custom spans
+  // around tools, database transactions, queue sends and workflows.
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-20.proximalinkpk.workers.dev",
+    "STEP_SCHEMA": "step_20",
+    "EMBEDDER": "ai"
+  },
+  // The widget build writes one self-contained .html file per widget. Wrangler
+  // imports them as text at bundle time, so the Worker serves the built HTML
+  // from its own deployment and never from a dev server.
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["src/widgets/*.html"],
+      "fallthrough": true
+    },
+    {
+      // The shared skill's SKILL.md ships inside the Worker as text, next to
+      // the tools it describes, so the deployed skill is the reviewed one.
+      "type": "Text",
+      "globs": ["**/*.md"],
+      "fallthrough": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-shared-auth",
+      "database_id": "c1ebe221-d5e6-45da-8e7f-5fd4d1d4bd97",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // Per-company settings cache for this step. Every key starts with
+      // org:<orgId>:, and the namespace is this step's own, so no cached row
+      // from another step's schema (or another company) can be read here.
+      "binding": "SETTINGS_KV",
+      "id": "588362134c47456d8ff8614e2e7f7d20"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "02263e7f3559462e8679fdc5ae1063fc"
+    },
+    {
+      "binding": "HYPERDRIVE_ENTERPRISE",
+      "id": "8de5c566977d45fa83195001c8a66751"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "ORDER_IMPORTS", "queue": "order-imports" },
+      { "binding": "EVENT_DELIVERY", "queue": "sales-events-20" }
+    ],
+    "consumers": [
+      {
+        // Webhook fan-out for the Events extension. Delivery is at least once,
+        // so each event carries a stable id and the endpoint dedupes on it.
+        // This step has its own queue, so step 15's consumer never races it.
+        "queue": "sales-events-20",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "sales-events-20-dlq"
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "binding": "SALES_REPORT",
+      "name": "generate-sales-report-20",
+      "class_name": "GenerateSalesReportWorkflow"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+  // Step 18 tested a staging environment. Step 19 does not repeat it: a second
+  // copy of the same D1, KV, queue and Workflow set would collide with step
+  // 18's live resources, so this step deploys one Worker only.
+}
