@@ -30,6 +30,7 @@ Live MCP URL: `https://learn-mcp-step-15.proximalinkpk.workers.dev/mcp`
 - The threshold check with a second order produced one `sales.threshold_reached` for the month, and a third order produced none.
 - A second company polled from cursor `0` and saw no events, and its fallback tool was empty.
 - Unauthenticated `/mcp` returned 401.
+- Claude (Pro) connected as "Stockroom 15" and `list_recent_events` returned the four real events, including the threshold one. Screenshot in `claude.png`.
 - `npm run typecheck` clean; `npm test` 94/94 in 11 files.
 
 ## Commands
@@ -47,5 +48,5 @@ VERIFY_EMAIL=<email> node .scratch/verify15.mjs
 
 ## Unverified
 
-- No Claude or ChatGPT screenshot for this step. The extension was proven over MCP with a real OAuth token; the fallback tool is what a client sees.
+- No ChatGPT screenshot for this step. The fallback tool was proven in Claude and over MCP with a real OAuth token.
 - Webhook delivery was implemented and its signing is unit-level, but no live endpoint was called in this run. The Queue retry path is exercised only when a callback fails.
