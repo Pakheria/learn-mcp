@@ -50,3 +50,10 @@ VERIFY_EMAIL=<email> node .scratch/verify15.mjs
 
 - No ChatGPT screenshot for this step. The fallback tool was proven in Claude and over MCP with a real OAuth token.
 - Webhook delivery was implemented and its signing is unit-level, but no live endpoint was called in this run. The Queue retry path is exercised only when a callback fails.
+
+## Defence kit (3 to 4 minutes)
+
+1. **It works (45s).** Ask: "List my recent events." Show the four events, including `sales.threshold_reached`.
+2. **One tool end to end (90s).** `src/events.ts`: `events/poll` reads the company log by cursor, `insertEvent` writes with a deterministic id, the Queue fans out webhooks, and `create_order` emits `order.created` after commit.
+3. **One isolation decision (60s).** Every event and subscription row carries `org_id`; the poll filters the company before the cursor, and subscriptions are keyed by a hash of company, user, name and URL. Test: the second company polling from cursor 0.
+4. **One change (45s).** A failed event must not fail an order that is already committed: the tool logs and names the failure instead of throwing, and the threshold event id is deterministic so two users cannot emit the same crossing twice.

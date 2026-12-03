@@ -149,3 +149,10 @@ npm run eval:retrieval      # real bge-m3, prints measured numbers
 ## Client proof
 
 ChatGPT (free) connected as Stockroom 08 and `search_sales_policy` returned a cited passage at relevance 0.4372 and abstained below the threshold, naming the injected document instead of inventing a return policy. Screenshot in `chatgpt.png`.
+
+## Defence kit (3 to 4 minutes)
+
+1. **It works (45s).** Ask: "Search the sales policy for return rules." Show it cite a document and line, or abstain.
+2. **One tool end to end (90s).** `src/index.ts` `search_sales_policy` to `src/retrieval.ts`: query embedded with bge-m3, vector search inside `withTenant`, RLS on passages, similarity threshold, cited text or `abstained`.
+3. **One isolation decision (60s).** Passages carry `org_id` and the query runs in the tenant transaction, so a similar sentence in another company's policy is invisible. Test: the cross-tenant retrieval case.
+4. **One change (45s).** The abstention threshold: a weak match returns "the policies do not cover this" instead of a confident wrong answer, proven by the injected-document and low-score cases.

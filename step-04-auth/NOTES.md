@@ -72,3 +72,10 @@ that schema with `npx drizzle-kit generate --dialect sqlite --schema
   `https://learn-mcp-step-04.proximalinkpk.workers.dev/mcp`, so a token minted
   for that URL is rejected on a preview host, but the auth endpoints are
   reachable there too.
+
+## Defence kit (3 to 4 minutes)
+
+1. **It works (45s).** In Claude with the Stockroom 04 connector: "Create a note titled Tuesday with the text call the supplier, then list my notes." Let it call `create_note`, then `list_notes`.
+2. **One tool end to end (90s).** `src/index.ts` `create_note`: input schema, bearer verified against JWKS, caller resolved in `src/tenant.ts`, write to KV under `tenantKey` (`org:<orgId>:user:<userId>`), id and title returned.
+3. **One isolation decision (60s).** Company comes from the verified token, no switch-company tool; every KV key starts with the company. Test: `npx vitest run tests/tenancy/isolation.test.ts`, the case that reads another company's note id.
+4. **One change (45s).** `src/pages.ts` `isSameOrigin`: Claude's first version accepted sign-in and consent posts from any origin; it now requires the Origin header to match. Test: the cross-origin case in `test/index.test.ts`.

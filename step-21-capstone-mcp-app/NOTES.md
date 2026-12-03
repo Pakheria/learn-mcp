@@ -283,3 +283,10 @@ its stock value is slightly above the untouched seed value.
 ## Client proof
 
 Claude (Pro) connected as Stockroom 21, loaded the weekly-reorder-review skill and the company playbook, and rendered the stock table from `list_products`: 12 products with on-hand, reorder point, stock value and status. Screenshot in `claude.png`.
+
+## Defence kit (5 minutes)
+
+1. **It works (45s).** Ask: "Show my stock levels and the products below their reorder point." Show the stock table with real rows.
+2. **One tool end to end (90s).** `src/inventory.ts` `list_products`: schema, tenant from the token, RLS in the new Neon database, stock and reorder point computed from movements, widget payload returned.
+3. **One isolation decision (60s).** Its own `stockroom_inventory` database with `org_id` on every row; the cross-company test asks for another company's purchase order and gets a not-found error.
+4. **One change (60s).** Pick one: the capstone reuses the shared auth D1 because the account hit its 10-database limit (documented), or the two extras were chosen as skills and a draft Durable Object because the client needs reorder know-how and a multi-message draft, not a technology tour.

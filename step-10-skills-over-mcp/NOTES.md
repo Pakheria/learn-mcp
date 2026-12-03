@@ -107,3 +107,10 @@ per-company settings cache. No new D1, Hyperdrive or Neon database.
 ## Client proof
 
 ChatGPT (free) connected as Stockroom 10 and rendered the orders table from `list_orders` with real rows. Screenshot in `chatgpt.png`.
+
+## Defence kit (3 to 4 minutes)
+
+1. **It works (45s).** Ask: "List the skills and read the weekly sales review." Show `skills/list` and the SKILL.md body.
+2. **One tool end to end (90s).** `src/skills.ts`: the shared skill plus the caller's company playbook, resolved through the tenant context, served as resources, with `cacheScope: "private"`.
+3. **One isolation decision (60s).** Per-company playbook text is only listed and served to that company, and the cache hint is private so a shared cache cannot hand one company's answer to another. Test: the skills isolation case.
+4. **One change (45s).** The cache hint: Claude's first version allowed a shared cache; it now returns `ttlMs: 0, cacheScope: "private"` because the answer depends on the caller.

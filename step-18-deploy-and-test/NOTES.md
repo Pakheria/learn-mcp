@@ -289,3 +289,10 @@ The staging Neon binding points at the test Neon databases, because a Neon branc
 ## Client proof
 
 ChatGPT (free) connected as Stockroom 18 and `list_orders` returned real orders with the orders table. Screenshot in `chatgpt.png`.
+
+## Defence kit (3 to 4 minutes)
+
+1. **It works (45s).** Show the live `/mcp` URL and a real tool call in Claude or ChatGPT.
+2. **One piece end to end (90s).** `wrangler.jsonc`: default and `env.staging`, separate D1, KV, queues, Workflow and secrets; `DEPLOY.md` release checklist and rollback.
+3. **One isolation decision (60s).** Staging uses `step_18_staging` in the test Neon databases, never `step_18` in `bootcamp`, so a staging write cannot touch production rows. The CI workflow gates production on tests plus the eval set.
+4. **One change (45s).** The events consumer now matches the `sales-events-` prefix; step 17's exact-name check would have sent staging messages to the production handler.
