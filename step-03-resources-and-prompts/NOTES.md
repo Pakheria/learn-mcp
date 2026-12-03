@@ -70,3 +70,7 @@ npm install
 npm run dev
 npx @modelcontextprotocol/inspector http://localhost:8787/mcp
 ```
+
+## Client proof
+
+Claude (Pro) connected as Stockroom 03, called `create_note` (note id 4a4ee01a-4476-4b6a-a935-ede9e97aeac7) and then `list_notes`, which returned the company's existing notes. Screenshot in `claude.png`.
